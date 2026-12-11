@@ -1,0 +1,55 @@
+{
+  "project": "천칭관의 살인",
+  "version": "detail-design-03",
+  "language": "ko",
+  "status": "prototype",
+  "verified_source": "https://sites.google.com/view/tenbinkan/",
+  "notes": [
+    "공식 개인 엔딩 페이지의 조건과 분기 구조를 정리한 디자인 프로토타입입니다.",
+    "개별 엔딩 전문은 아직 모두 수집·번역되지 않았으며, 분기별 이야기 배정은 임의로 하지 않았습니다."
+  ],
+  "characters": [
+    {
+      "id": "saika",
+      "name_ko": "사이카 시오리",
+      "branch_count": 4,
+      "condition": "개인 목표 달성 여부 × 보상 목표 달성 여부"
+    },
+    {
+      "id": "soil",
+      "name_ko": "소일",
+      "branch_count": "사이카와 연동",
+      "condition": "사이카 개인 엔딩 결과에 연동"
+    },
+    {
+      "id": "kimoto",
+      "name_ko": "기모토 케이",
+      "branch_count": 2,
+      "condition": "야네 사건 범인 지목 여부 × 상부 접시 방 밀실 트릭 해결 여부"
+    },
+    {
+      "id": "mutsuyama",
+      "name_ko": "무츠야마 마미",
+      "branch_count": "공동 엔딩 분기",
+      "condition": "아카네 사건 범인 지목 여부 × 숙박동 방 바꾸기 트릭 해결 여부"
+    },
+    {
+      "id": "hayakawa",
+      "name_ko": "하야카와 히데토",
+      "branch_count": "공동 엔딩 분기",
+      "condition": "무츠야마의 범인 지목 및 트릭 해결 조건과 연동"
+    },
+    {
+      "id": "rikuta",
+      "name_ko": "리쿠타 루네",
+      "branch_count": 4,
+      "condition": "그림자 조직자 지목 인원(2명 이하/3명 이상) × 폭탄 해제 여부"
+    },
+    {
+      "id": "tsuneyuki",
+      "name_ko": "츠네유키 키미",
+      "branch_count": 4,
+      "condition": "개인 목표 달성 여부 × 폭탄 해제 여부"
+    }
+  ]
+}
