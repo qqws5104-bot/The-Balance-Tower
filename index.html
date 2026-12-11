@@ -1,49 +1,29 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>천칭관의 살인 | 개인 엔딩</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>라스트씬 & 엔딩 | 천칭관의 살인</title>
 <style>
-:root{--bg:#11151b;--panel:#1b222c;--line:#35404d;--ink:#f1f3f5;--muted:#aab4c0;--gold:#d8b56d;--red:#c87979}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#11151b,#202936);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
-header{padding:42px 20px 28px;text-align:center;border-bottom:1px solid var(--line)}
-.kicker{color:var(--gold);letter-spacing:.2em;font-size:12px}h1{font-family:serif;font-size:clamp(30px,6vw,48px);margin:8px 0}
-main{max-width:1100px;margin:28px auto;padding:0 18px}.notice{padding:14px 16px;border:1px solid #806c45;background:#29271f;border-radius:12px;color:#ead9b2}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
-.card,.detail{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card{cursor:pointer;text-align:left;color:inherit;transition:.18s}.card:hover,.card.active{border-color:var(--gold);transform:translateY(-2px)}
-.card small{color:var(--muted)}.card h2{font-family:serif;margin:4px 0 8px}
-.detail{margin-top:18px;min-height:300px}.detail h2{font-family:serif;color:var(--gold);margin-top:0}
-.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;margin:12px 0}td,th{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}th{color:var(--gold);font-weight:600}
-.muted{color:var(--muted)}.pending{color:#e3c27f}.confirmed{color:#a8d6b2}
-button{font:inherit}.back{background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer}
-footer{max-width:1100px;margin:30px auto;padding:18px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:600px){header{padding-top:28px}td,th{font-size:14px}}
-</style>
-</head>
-<body>
-<header><div class="kicker">THE BALANCE TOWER MURDER</div><h1>개인 엔딩 아카이브</h1><div class="muted">천칭관의 살인 · 캐릭터별 후일담 분기</div></header>
-<main>
-<div class="notice"><b>원문 대조 상태 안내</b><br>아래는 공식 사이트에서 확인된 엔딩 조건과 분기 구조를 정리한 화면입니다. 개별 엔딩 대사 전문이 확인되지 않은 경우에는 내용을 창작하지 않고 ‘원문 확인 필요’로 표시합니다.</div>
-<section class="grid" id="cards"></section>
-<section class="detail" id="detail"><h2>캐릭터를 선택하세요</h2><p class="muted">카드를 누르면 공식 엔딩 조건과 분기 구성을 확인할 수 있습니다.</p></section>
-</main>
-<footer>이 페이지는 한국어 현지화 작업용 프로토타입입니다. 원작의 규칙·조건을 보존하며, 확인되지 않은 이야기 내용은 임의로 보충하지 않습니다.</footer>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#202124;font:16px/1.7 Arial,"Noto Sans KR",sans-serif}
+.top{height:8px;background:#e8e8e8}.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{padding:42px 0 26px;border-bottom:1px solid #dadce0}
+.site{font-size:13px;color:#5f6368;margin-bottom:12px}.title{font-size:30px;font-weight:400;line-height:1.3;margin:0 0 8px;color:#202124}.sub{font-size:14px;color:#5f6368}
+main{padding:32px 0 60px;max-width:760px}.text{margin:0 0 22px;white-space:pre-line}.quote{margin:26px 0;padding-left:18px;border-left:3px solid #dadce0;color:#3c4043}
+h2{font-size:21px;font-weight:500;margin:34px 0 16px}h3{font-size:17px;font-weight:500;margin:26px 0 10px}
+a.choice{display:block;color:#1a73e8;text-decoration:none;padding:9px 0;border-bottom:1px solid #f1f3f4}a.choice:hover{text-decoration:underline}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}.btn{border:1px solid #dadce0;border-radius:4px;background:white;color:#1a73e8;padding:9px 16px;text-decoration:none;font-size:14px;cursor:pointer}
+input{padding:10px;border:1px solid #dadce0;border-radius:4px;font-size:16px;width:170px}
+footer{border-top:1px solid #dadce0;padding:18px 0 30px;color:#70757a;font-size:12px}
+.small{font-size:13px;color:#5f6368}.result{padding:16px;background:#f8f9fa;border-radius:6px;margin-top:16px}
+@media(max-width:600px){.wrap{padding:0 18px}.title{font-size:25px}main{padding-top:24px}}
+</style></head><body><div class="top"></div><div class="wrap"><header><div class="site">천칭관의 살인 · LAST SCENE & ENDING</div><h1 class="title" id="pageTitle">라스트씬 & 엔딩</h1><div class="sub">공식 사이트의 진행 흐름을 재현한 한국어 페이지</div></header><main id="app"></main><footer>천칭관의 살인 · 한국어 재현 페이지<br><span class="small">원본 페이지의 문장·이미지 전체를 모두 확보하지 못한 부분은 별도 확인이 필요합니다.</span></footer></div>
 <script>
-const people=[
-{id:"saika",name:"菜華 栞",ko:"사이카 시오리",group:"사이카 & 소일",count:"4개 결과 분기",rule:"사이카의 개인 목표 달성 여부와 보상 목표 달성 여부 조합으로 4가지 결과가 나뉩니다.",branches:["개인 목표 달성 × 보상 획득","개인 목표 달성 × 보상 미획득","개인 목표 미달성 × 보상 획득","개인 목표 미달성 × 보상 미획득"],note:"공식 분기 페이지에서 네 가지 조합이 확인됩니다. 각 조합의 세부 후일담은 원문 대조 후 입력합니다."},
-{id:"soil",name:"ソイル",ko:"소일",group:"사이카 & 소일",count:"사이카와 연동",rule:"사이카의 개인 목표 및 보상 목표 결과에 따라 사이카와 함께하는 후일담 분기가 달라집니다.",branches:["사이카 엔딩 A–D에 연동"],note:"확인된 일부 후일담에는 소일의 경호 업무 변화와 사이카와의 관계 변화가 등장합니다. 어느 조건 조합에 해당하는지는 원문 페이지별 재대조가 필요합니다."},
-{id:"kimoto",name:"木本 圭",ko:"기모토 케이",group:"기모토",count:"2개 결과 분기",rule:"야네 사건에서 기모토가 3표 이상 단독 최다 득표를 받았는지, 그리고 상부 접시 방의 밀실 트릭을 풀었는지에 따라 결과가 나뉩니다.",branches:["기모토가 야네 사건 범인으로 지목됨 + 밀실 트릭 해결","그 외 모든 경우"],note:"두 조건의 조합으로 개인 엔딩이 갈립니다. 세부 후일담 전문은 원문 대조 후 반영합니다."},
-{id:"mutsuyama",name:"六山 真美",ko:"무츠야마 마미",group:"무츠야마 & 하야카와",count:"하야카와와 연동",rule:"아카네 사건의 범인 지목 결과와 숙박동 방 바꾸기 트릭 해결 여부가 두 인물의 엔딩 조건에 영향을 줍니다.",branches:["아카네 사건에서 무츠야마가 3표 이상 단독 최다 + 방 바꾸기 트릭 해결","그 외 모든 경우"],note:"무츠야마는 아카네 살해를 인정하고, 자신의 정의와 에시오의 가르침을 무너뜨리려는 목적을 밝히는 장면이 확인됩니다."},
-{id:"hayakawa",name:"早川 英人",ko:"하야카와 히데토",group:"무츠야마 & 하야카와",count:"무츠야마와 연동",rule:"아카네 사건의 범인 지목 결과와 숙박동 방 바꾸기 트릭 해결 여부에 따라 엔딩이 갈립니다.",branches:["무츠야마가 아카네 사건 범인으로 지목됨 + 방 바꾸기 트릭 해결","그 외 모든 경우"],note:"하야카와는 아카네의 시신을 조작한 사실과 그 지시자가 타치바나였다는 점을 밝히는 장면이 확인됩니다."},
-{id:"rikuta",name:"陸田 ルネ",ko:"리쿠타 루네",group:"리쿠타 & 츠네유키",count:"폭탄 결과와 결합한 4개 결과",rule:"사이카·기모토·소일·하야카와·무츠야마 중 그림자 조직자로 지목한 인원이 2명 이하인지 3명 이상인지, 그리고 폭탄을 해제했는지에 따라 결과가 나뉩니다.",branches:["2명 이하 지목 + 폭탄 해제","2명 이하 지목 + 폭탄 폭발","3명 이상 지목 + 폭탄 해제","3명 이상 지목 + 폭탄 폭발"],note:"공식 페이지에 개인 목표 달성/미달성 및 폭탄 해제/폭발 조합이 확인됩니다."},
-{id:"tsuneyuki",name:"常幸 貴美",ko:"츠네유키 키미",group:"리쿠타 & 츠네유키",count:"4개 결과 분기",rule:"리쿠타와 함께 묶인 개인 엔딩 페이지에서 츠네유키의 개인 목표 결과와 폭탄 해제 여부에 따른 분기 구조가 제시됩니다.",branches:["개인 목표 달성 + 폭탄 해제","개인 목표 달성 + 폭탄 폭발","개인 목표 미달성 + 폭탄 해제","개인 목표 미달성 + 폭탄 폭발"],note:"츠네유키의 세부 목표 조건 및 각 후일담은 해당 원문 하위 페이지를 추가 대조한 뒤 확정합니다."}
-];
-const cards=document.getElementById('cards'),detail=document.getElementById('detail');
-function show(p){document.querySelectorAll('.card').forEach(c=>c.classList.toggle('active',c.dataset.id===p.id));
-detail.innerHTML=`<button class="back" onclick="resetView()">← 목록으로</button><h2>${p.ko}</h2><div class="pills"><span class="pill">${p.group}</span><span class="pill">${p.count}</span><span class="pill">조건 구조 확인</span></div><h3>엔딩 조건</h3><p>${p.rule}</p><h3>분기 목록</h3><table><thead><tr><th>분기</th><th>조건 조합</th><th>스토리</th></tr></thead><tbody>${p.branches.map((b,i)=>`<tr><td>${String.fromCharCode(65+i)}</td><td>${b}</td><td class="pending">원문 후일담 대조 필요</td></tr>`).join('')}</tbody></table><h3>확인된 스토리 메모</h3><p>${p.note}</p><p class="muted">※ 분기 조건은 확인된 공식 사이트 정보를 바탕으로 정리했습니다. 스토리의 정확한 분기별 배정은 원문 페이지를 다시 대조하기 전까지 확정하지 않습니다.</p>`}
-function resetView(){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));detail.innerHTML='<h2>캐릭터를 선택하세요</h2><p class="muted">카드를 누르면 공식 엔딩 조건과 분기 구성을 확인할 수 있습니다.</p>'}
-people.forEach(p=>{let b=document.createElement('button');b.className='card';b.dataset.id=p.id;b.innerHTML=`<small>${p.group}</small><h2>${p.ko}</h2><div>${p.name}</div><small>${p.count}</small>`;b.onclick=()=>show(p);cards.appendChild(b)});
-</script>
-</body></html>
+const D={"suspects": ["사이카 시오리", "기모토 케이", "소일", "츠네유키 키미", "하야카와 히데토", "무츠야마 마미", "리쿠타 루네", "위 ①~⑦ 이외"], "scene_map": {"2-5": "A", "2-6": "B", "2-1": "C", "2-3": "C", "2-4": "C", "2-7": "C", "2-2": "D", "2-8": "D", "1-5": "E", "3-5": "E", "4-5": "E", "6-5": "E", "7-5": "E", "5-5": "F", "8-5": "F", "1-6": "G", "3-6": "G", "4-6": "G", "5-6": "G", "7-6": "G", "6-6": "H", "8-6": "H", "5-2": "I", "1-2": "J", "3-2": "J", "4-2": "J", "6-2": "J", "7-2": "J", "8-2": "K", "1-1": "L", "1-3": "L", "1-4": "L", "1-7": "L", "3-1": "L", "3-3": "L", "3-4": "L", "3-7": "L", "4-1": "L", "4-3": "L", "4-4": "L", "4-7": "L", "6-1": "L", "6-3": "L", "6-4": "L", "6-7": "L", "7-1": "L", "7-3": "L", "7-4": "L", "7-7": "L", "5-1": "M", "5-3": "M", "5-4": "M", "5-7": "M", "1-8": "N", "3-8": "N", "4-8": "N", "5-8": "N", "6-8": "N", "7-8": "N", "8-1": "O", "8-3": "O", "8-4": "O", "8-7": "O", "8-8": "P"}, "scene_summaries": {"A": "기모토는 야네 사건과 관련해 얼굴을 태우라는 지시를 받았지만, 스스로 판단해 실행했다고 말한다. 하야카와는 자신이 아를르캥이라고 밝히면서도 기모토에게 지시한 적은 없다고 부인한다. 이어 타치바나가 자신에게 지시했다고 말하고, 기모토는 타치바나가 자신이라고 밝힌다.", "B": "기모토와 하야카와의 진술이 이어진다. 두 사건의 관계와 지시자의 정체를 둘러싼 대화가 중심이 되는 장면이다.", "C": "기모토는 아를르캥에게 야네의 얼굴을 태우라는 말을 들었지만, 가족을 잃은 일 때문에 독자적으로 계획을 실행했다고 말한다. 이어 아카네 사건의 용의자를 추궁한다.", "D": "기모토는 자신의 지시자가 이들 중에 있다고 말한다. 아카네 사건의 용의자는 현장에서 벗어난 것으로 보인다는 대화가 이어진다.", "E": "하야카와는 자신이 살인범은 아니라고 부인한다. 타치바나의 지시에 따라 아카네의 시신을 조작했다고 밝히고, 야네 사건의 범인과 아를르캥의 관계를 묻는다.", "F": "하야카와는 자신이 살인범은 아니며 타치바나의 지시로 아카네의 시신을 조작했다고 말한다. 범인은 도주했다고 밝히며, 자신의 지시자도 이들 가운데 있다고 말한다.", "G": "무츠야마는 아카네를 살해했다고 인정한다. 자신의 정의에 따라 행동했으며, 에시오의 가르침을 무너뜨리고 린과 고통받는 사람들을 구하려 했다고 말한다.", "H": "무츠야마는 아카네 살해를 인정하지만 야네 살해와는 관계가 없다고 말한다. 자신들을 초대한 사람이 이들 가운데 있다고 언급한다.", "I": "기모토가 야네 사건의 범인으로 지목된 상황에서 이어지는 대화 장면이다.", "J": "기모토는 아카네 살해를 부인하며 야네 사건의 용의자를 추궁한다. 폭탄 해제 미션과 개인 목표 수행 안내가 이어진다.", "K": "야네 사건의 범인을 특정하지 못한 상황에서 이어지는 장면이다. 지시자가 참석자 중에 있을 가능성이 언급된다.", "L": "두 사건의 용의자들이 강하게 부인한다. 기모토가 아를르캥과 지시 관계를 언급한 뒤, 야네가 남긴 영상으로 저택 어딘가에 설치된 폭탄의 존재가 밝혀진다. 제한 시간 안에 폭탄 위치와 5자리 비밀번호를 찾아야 한다.", "M": "야네와 아카네 사건의 진술이 이어지고, 아를르캥 및 지시 관계를 둘러싼 대화가 전개된다.", "N": "야네 사건의 용의자가 강하게 부인한다. 기모토가 아를르캥과 지시 관계를 언급하며 마지막 미션으로 이어진다.", "O": "아카네 사건의 용의자가 강하게 부인한다. 기모토가 아를르캥과 지시 관계를 언급하며 마지막 미션으로 이어진다.", "P": "두 사건 모두 범인을 좁히지 못한 상황이다. 기모토는 지시자가 이들 중에 있을 가능성을 말하고, 경찰이 범인을 체포하더라도 배후에서 누군가 웃고 있을지 모른다고 말한다. 마지막 미션으로 이어진다."}, "bomb_locations": ["1층 홀", "상부 접시 방", "천칭 왼쪽(탑승자 쪽)", "천칭 오른쪽(마네킹 쪽)", "상부 접시 방 아래", "식당", "숙박동 1층", "숙박동 2층", "다락(숙박동 3층)"], "correct_bomb_location": 4, "correct_code": "49979"};
+const app=document.getElementById('app'),title=document.getElementById('pageTitle');
+let first=null,second=null;
+function el(tag,cls,txt){let x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
+function link(label,fn){let a=el('a','choice',label);a.href='#';a.onclick=e=>{e.preventDefault();fn()};app.appendChild(a)}
+function reset(t){title.textContent=t;app.innerHTML=''}
+function start(){first=null;second=null;reset('라스트씬 & 엔딩');app.appendChild(el('p','text','菜華「多数決で犯人を決めるとは、違和感がありますね。とはいえ」\\n\\n투표 결과를 정리합니다. 각 사건에서 3표 이상을 얻으면서 단독 최다 득표를 받은 인물이 있다면 선택하세요.'));app.appendChild(el('h2','', '야네 살해 사건의 범인은?'));D.suspects.forEach((s,i)=>link('①②③④⑤⑥⑦⑧'.charAt(i)+'　'+s,()=>{first=i;chooseSecond()}))}
+function chooseSecond(){reset('아카네 살해 사건');app.appendChild(el('p','text','첫 번째 사건의 지목 결과를 확인했습니다. 이어서 아카네 살해 사건의 범인을 선택하세요.'));D.suspects.forEach((s,i)=>link('①②③④⑤⑥⑦⑧'.charAt(i)+'　'+s,()=>{second=i;showScene()}))}
+function showScene(){let key=(first+1)+'-'+(second+1),scene=D.scene_map[key];reset('Scene '+scene);app.appendChild(el('p','text',D.scene_summaries[scene]));if(['J','L','N','O','P'].includes(scene)){app.appendChild(el('h2','','마지막 미션'));app.appendChild(el('p','text','폭탄이 저택 어딘가에 설치되어 있습니다. 폭탄의 위치와 5자리 비밀번호를 찾아 입력하세요. 개인 목표도 마지막까지 수행해야 합니다.'));let b=el('button','btn','폭탄 위치 찾기');b.onclick=showBomb;app.appendChild(b)}else{let b=el('button','btn','다음');b.onclick=showBomb;app.appendChild(b)}}
+function showBomb(){reset('폭탄 해제 구역 찾기');app.appendChild(el('p','text','폭탄이 숨겨진 장소를 선택하세요.'));D.bomb_locations.forEach((s,i)=>link((i+1)+'　'+s,()=>{let ok=i+1===D.correct_bomb_location;reset('폭탄 해제');app.appendChild(el('p','text',ok?'폭탄이 있는 장소를 찾았습니다. 비밀번호 5자리를 입력하세요.':'이곳에는 폭탄이 없습니다. 원작의 진행 규칙에 따라 결과를 확인하세요.'));if(ok){let input=el('input');input.placeholder='5자리 비밀번호';input.maxLength=5;app.appendChild(input);let b=el('button','btn','입력');b.onclick=()=>ending(input.value);app.appendChild(b)}else{let b=el('button','btn','엔딩 확인');b.onclick=()=>ending('');app.appendChild(b)}}))}
+function ending(code){reset('엔딩');let ok=code===D.correct_code;app.appendChild(el('h2','',ok?'폭탄 해제 성공':'폭탄 해제 실패'));app.appendChild(el('p','text',ok?'폭탄의 타이머가 멈췄습니다. 모두 무사히 탈출했고 경찰의 수사가 시작됩니다.':'폭탄을 멈추지 못했습니다. 저택의 천칭 장치가 폭발로 파손되고 사건 수사는 더욱 어려워집니다.'));app.appendChild(el('p','small','원본 공식 사이트에는 이 결과 뒤에 캐릭터별 개인 엔딩 페이지가 연결됩니다. 해당 후일담 전문은 원문 페이지별로 추가 반영해야 합니다.'));let b=el('button','btn','처음으로');b.onclick=start;app.appendChild(b)}
+start();
+</script></body></html>
