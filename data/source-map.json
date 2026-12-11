@@ -1,0 +1,118 @@
+{
+  "source": "https://sites.google.com/view/tenbinkan/",
+  "verified_flow": [
+    "first culprit vote",
+    "second culprit vote",
+    "scene A-P selected by pair",
+    "bomb location",
+    "5-digit key",
+    "personal endings"
+  ],
+  "suspects": [
+    "菜華 栞",
+    "木本 圭",
+    "ソイル",
+    "常幸 貴美",
+    "早川 英人",
+    "六山 真美",
+    "陸田 ルネ",
+    "上記①～⑦以外"
+  ],
+  "bomb": {
+    "location_index": 4,
+    "location_jp": "天秤の右側（マネキンのある方）",
+    "key": "49979",
+    "derivation": "50,000g - 21g = 49,979g"
+  },
+  "scene_map": {
+    "1": [
+      "L",
+      "J",
+      "L",
+      "L",
+      "E",
+      "G",
+      "L",
+      "N"
+    ],
+    "2": [
+      "C",
+      "D",
+      "C",
+      "C",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "3": [
+      "L",
+      "J",
+      "L",
+      "L",
+      "E",
+      "G",
+      "L",
+      "N"
+    ],
+    "4": [
+      "L",
+      "J",
+      "L",
+      "L",
+      "E",
+      "G",
+      "L",
+      "N"
+    ],
+    "5": [
+      "M",
+      "I",
+      "M",
+      "M",
+      "F",
+      "G",
+      "M",
+      "N"
+    ],
+    "6": [
+      "L",
+      "J",
+      "L",
+      "L",
+      "E",
+      "H",
+      "L",
+      "N"
+    ],
+    "7": [
+      "L",
+      "J",
+      "L",
+      "L",
+      "E",
+      "G",
+      "L",
+      "N"
+    ],
+    "8": [
+      "O",
+      "K",
+      "O",
+      "O",
+      "F",
+      "H",
+      "O",
+      "P"
+    ]
+  },
+  "note": "Scene map now follows the official scene-page headings for all 64 pairs, including 8-8 => Scene P. Korean scene panels are summaries, not complete verbatim dialogue translations. Individual ending entry conditions are transcribed from official branch pages; full story text is not yet localized.",
+  "scene_page_mapping_verified": true,
+  "individual_ending_conditions": {
+    "Saika_and_Soil": "each has personal-goal achievement x prize-goal achievement (4 outcomes)",
+    "Kimoto": "Yane culprit vote: 3+ sole highest AND balance-room locked-room trick solved vs all other cases",
+    "Mutsuyama_and_Hayakawa": "each has personal-goal achievement x prize-goal achievement (4 outcomes)",
+    "Rikuta": "shadow organizer identified among Saika, Kimoto, Soil, Hayakawa, Mutsuyama: 2 or fewer = personal goal achieved; 3 or more = not achieved; combine with bomb defused/exploded",
+    "Tsuneyuki": "personal-goal achievement x prize-goal achievement (4 outcomes)"
+  }
+}
