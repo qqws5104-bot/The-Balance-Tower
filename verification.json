@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "branch_pairs": 64,
+    "unique_scenes": 16,
+    "scene_pages": 16,
+    "character_entries": 8,
+    "background_processed": true
+  },
+  "unverified_scope": [
+    "Scenes A-D,F,H,I,K,M-P: current package uses concise scene summaries rather than full official Japanese dialogue transcription.",
+    "The site layout is a clean offline recreation, not a pixel-identical clone of Google Sites."
+  ],
+  "verified_pages": [
+    "https://sites.google.com/view/tenbinkan/",
+    "https://sites.google.com/view/tenbinkan/ラストシーンエンディング/シーンl",
+    "https://sites.google.com/view/tenbinkan/ラストシーンエンディング/シーンj",
+    "https://sites.google.com/view/tenbinkan/ラストシーンエンディング/シーンe",
+    "https://sites.google.com/view/tenbinkan/ラストシーンエンディング/シーンg"
+  ]
+}
