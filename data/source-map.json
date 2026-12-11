@@ -106,7 +106,7 @@
       "P"
     ]
   },
-  "note": "Scene map now follows the official scene-page headings for all 64 pairs, including 8-8 => Scene P. Korean scene panels are summaries, not complete verbatim dialogue translations. Individual ending entry conditions are transcribed from official branch pages; full story text is not yet localized.",
+  "note": "Scene A-P mappings are source-page verified. The new personal-ending views are a design layer over verified branch conditions; complete individual-ending narratives are not yet localized.",
   "scene_page_mapping_verified": true,
   "individual_ending_conditions": {
     "Saika_and_Soil": "each has personal-goal achievement x prize-goal achievement (4 outcomes)",
@@ -114,5 +114,27 @@
     "Mutsuyama_and_Hayakawa": "each has personal-goal achievement x prize-goal achievement (4 outcomes)",
     "Rikuta": "shadow organizer identified among Saika, Kimoto, Soil, Hayakawa, Mutsuyama: 2 or fewer = personal goal achieved; 3 or more = not achieved; combine with bomb defused/exploded",
     "Tsuneyuki": "personal-goal achievement x prize-goal achievement (4 outcomes)"
+  },
+  "individual_ending_pages": {
+    "Saika_and_Soil": {
+      "layout": "two character profiles; each has personal-goal x prize-goal outcomes",
+      "branch_count_per_character": 4
+    },
+    "Kimoto": {
+      "layout": "culprit vote x upper-pan-room locked-room trick",
+      "branch_count": 2
+    },
+    "Mutsuyama_and_Hayakawa": {
+      "layout": "two character profiles; each has personal-goal x prize-goal outcomes",
+      "branch_count_per_character": 4
+    },
+    "Rikuta": {
+      "layout": "shadow organizer count (2 or fewer / 3 or more) x bomb result",
+      "branch_count": 4
+    },
+    "Tsuneyuki": {
+      "layout": "personal-goal x prize-goal outcomes",
+      "branch_count": 4
+    }
   }
 }

@@ -20,47 +20,50 @@ button:hover,.choice:hover{border-color:var(--gold);transform:translateY(-1px)}b
 input{background:#101820;border:1px solid var(--line);border-radius:9px;padding:12px;color:white;font:inherit;width:100%}
 footer{color:var(--muted);font-size:12px;margin-top:35px;border-top:1px solid var(--line);padding-top:16px}
 .hidden{display:none!important}
-@media(max-width:560px){main{padding:20px 13px 50px}.card{padding:17px}.choices{grid-template-columns:1fr}}
+
+.page-intro{padding:20px 4px 12px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);margin:13px 0 5px}.page-intro h2,.detail-head h2{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(27px,5vw,38px);letter-spacing:-.04em;margin:0 0 8px}.ending-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.ending-card{min-height:190px;display:flex;flex-direction:column;gap:10px;padding:20px;background:linear-gradient(145deg,#222e3c,#18212b);border:1px solid #3b4a5c;border-radius:15px}.ending-card strong{font-size:19px;line-height:1.4}.ending-card strong i{font-style:normal;color:var(--gold);font-size:14px}.ending-no,.section-index{font-size:10px;letter-spacing:.16em;color:var(--gold)}.ending-rule{font-size:13px;color:#e7d5a9}.ending-count{margin-top:auto;color:var(--gold);font-size:12px}.ending-card small{font-size:12px;line-height:1.55;color:var(--muted)}.note-card{margin-top:18px}.note-card h3{margin-top:0}.note-card p{margin-bottom:0;color:var(--muted);font-size:14px}.detail-head{padding:5px 3px 22px;border-bottom:1px solid var(--line)}.back-link{background:transparent;border:0;padding:4px 0 15px;color:var(--muted);font-size:13px}.detail-section{padding:23px 4px;border-bottom:1px solid var(--line)}.detail-section h3{margin:8px 0 10px;font-size:20px}.detail-section>p{margin:0;color:#d5dce4;line-height:1.85}.branch-intro{font-size:12px;color:var(--muted);margin:0 0 10px}.branch-list{display:grid;gap:9px;margin-top:15px}.branch-row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:13px;background:#19232e;border:1px solid var(--line);border-radius:12px}.branch-letter{width:36px;height:36px;display:grid;place-items:center;border:1px solid #8f784a;border-radius:50%;color:var(--gold);font-family:Georgia,serif;font-size:18px}.branch-row strong{font-size:14px}.branch-row p{font-size:13px;color:var(--muted);margin:4px 0 0}.branch-divider{padding:0 8px;color:var(--gold)}.branch-status{font-size:10px;color:#b8a477;border:1px solid #61553d;border-radius:20px;padding:3px 7px}.source-note{margin-top:16px;padding:15px;background:#141d27;border-left:2px solid var(--gold);display:grid;gap:6px}.source-note span{font-size:10px;letter-spacing:.15em;color:var(--gold)}.source-note strong{font-size:13px}.source-note small{font-size:11px;color:var(--muted)}
+
+@media(max-width:560px){.ending-grid{grid-template-columns:1fr}.branch-row{grid-template-columns:38px 1fr}.branch-status{grid-column:2;justify-self:start}main{padding:20px 13px 50px}.card{padding:17px}.choices{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <header class="top"><div><div class="kicker">THE BALANCE TOWER · LAST SCENE</div><h1 class="title">천칭관의 살인</h1><p class="sub">라스트 씬 & 엔딩 · 한국어 진행판</p></div><span class="tag">OFFLINE GAME</span></header>
-<div class="progress" id="progress"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+<div class="progress" id="progress"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
 <section id="app"></section>
 <footer>이 페이지는 공개 원본 사이트의 분기 구조를 바탕으로 만든 한국어 진행용 구현본입니다. 원본에 없는 조건·대사를 임의로 확정하지 않으며, 출처에서 확인되지 않은 세부 엔딩 대사는 별도 표시합니다.</footer>
 </main>
 <script>
-const suspects=["나하나 시오리","기모토 케이","소일","츠네유키 키미","하야카와 히데토","무야마 마미","쿠타 루네","①~⑦ 이외"];
+const suspects=["사이카 시오리","기모토 케이","소일","츠네유키 키미","하야카와 히데토","무츠야마 마미","리쿠타 루네","①~⑦ 이외"];
 // Source page's second-vote links resolve into scene groups. Per-scene mapping is keyed by first/second vote index.
 const sceneMap={
 "1-1":"L","1-2":"J","1-3":"L","1-4":"L","1-5":"E","1-6":"G","1-7":"L","1-8":"N",
 "2-1":"C","2-2":"D","2-3":"C","2-4":"C","2-5":"A","2-6":"B","2-7":"C","2-8":"D",
 "3-1":"L","3-2":"J","3-3":"L","3-4":"L","3-5":"E","3-6":"G","3-7":"L","3-8":"N",
 "4-1":"L","4-2":"J","4-3":"L","4-4":"L","4-5":"E","4-6":"G","4-7":"L","4-8":"N",
-"5-1":"M","5-2":"I","5-3":"M","5-4":"M","5-5":"F","5-6":"G","5-7":"M","5-8":"N",
-"6-1":"L","6-2":"J","6-3":"L","6-4":"L","6-5":"E","6-6":"H","6-7":"L","6-8":"N",
-"7-1":"L","7-2":"J","7-3":"L","7-4":"L","7-5":"E","7-6":"G","7-7":"L","7-8":"N",
+"5-1":"M","5-2":"I","5-3":"M","5-4":"M","5-5":"F","5-6":"G","5-7":"M","5-8":"F",
+"6-1":"L","6-2":"J","6-3":"L","6-4":"L","6-5":"E","6-6":"G","6-7":"L","6-8":"N",
+"7-1":"L","7-2":"J","7-3":"L","7-4":"L","7-5":"E","7-6":"H","7-7":"L","7-8":"N",
 "8-1":"O","8-2":"K","8-3":"O","8-4":"O","8-5":"F","8-6":"H","8-7":"O","8-8":"P"
 };
 // Dialogue summaries reflect source scene distinctions, not invented full transcripts.
 const sceneText={
-A:"기모토는 밤음 살해범으로 지목된 것을 부정하지 않는 듯 말하며, 알루르캥의 지시로 밤음의 얼굴을 태우라는 말을 들었지만 자신의 판단으로 계획을 실행했다고 밝힌다. 하야카와가 자신이 알루르캥이라고 인정하자, 기모토는 타치바나가 자신이라고 말한다. 두 사람 모두 타치바나에게 이용당한 정황이 드러난다.",
-B:"기모토는 밤음 살해범으로 지목된 것을 받아들이는 듯 말하고, 밤음의 얼굴을 태우라는 지시를 받았지만 스스로 계획을 실행했다고 밝힌다. 이어 무야마에게 알루르캥인지, 누군가의 지시를 받았는지 묻는다.",
-C:"기모토는 밤음의 얼굴을 태우라는 지시를 받았으나 자신의 판단으로 실행했다고 말한다. 밤음은 가족을 빼앗은 최악의 인간이었다고 밝히고, 아카네 살해범으로 지목된 인물에게 알루르캥인지 또는 지시를 받았는지 묻는다. 상대는 범행과 지시를 모두 부인한다.",
-D:"기모토는 밤음의 얼굴을 태우라는 지시를 받았으나 자신의 판단으로 실행했다고 말한다. 아카네 살해범은 도주한 듯하다며 비꼬고, 자신에게 지시한 사람은 이 자리에 있을 것이라고 말한다.",
-E:"하야카와는 자신은 범인이 아니라고 부인한다. 타치바나의 지시로 아카네의 시신에 약간 손을 댔다고 밝히고, 밤음 살해범으로 지목된 인물에게 알루르캥인지 또는 지시를 받았는지 묻는다. 상대는 범행을 강하게 부인한다.",
-F:"하야카와는 자신은 범인이 아니며 타치바나의 지시로 아카네의 시신에 손을 댔다고 말한다. 범인은 도주한 듯하다며 축하하고, 자신에게 지시한 사람은 이 자리에 있을 것이라고 말한다.",
-G:"무야마는 아카네를 죽인 사람이 자신이라고 인정한다. 자신의 정의를 따랐으며, 아카네가 만든 '에시오의 가르침'을 해체하고 린과 고통받는 사람들을 구할 시간이 필요하다고 말한다. 이어 밤음 살해범으로 지목된 인물에게 초대자를 추궁한다.",
-H:"무야마는 아카네 살해를 인정하고, 에시오의 가르침을 해체하고 린과 고통받는 사람들을 돕고 싶다고 말한다. 밤음 살해범은 도주한 듯하며, 자신은 그 사건에 관여하지 않았다고 밝힌다. 초대한 인물이 이 자리에 있을 것이라고 말한다.",
-I:"기모토는 아카네를 죽일 동기가 없다며 범행을 부인한다. 이어 자신에게 지시한 알루르캥이 누구인지, 상대 역시 누군가의 지시를 받았는지 추궁한다.",
-J:"기모토는 아카네 살해를 부인하고, 밤음 살해범으로 지목된 인물에게 알루르캥 또는 지시 관계를 추궁한다. 상대도 범행을 부인하지만 기모토는 범인을 경찰에 넘기는 것만으로 게임이 끝나지 않는다고 말한다.",
-K:"기모토는 아카네 살해를 부인하고, 자신에게 지시한 자가 이 자리에 있다고 말한다. 이어 폭탄 해제에 실패하는 전체 엔딩으로 이어진다.",
-L:"밤음·아카네 살해범으로 지목된 인물은 범행을 강하게 부인한다. 기모토가 알루르캥과 지시 관계를 추궁하며, 밤음의 영상 메시지를 통해 폭탄 해제 마지막 미션이 시작된다.",
-M:"두 살인사건의 범인으로 지목된 인물은 범행을 강하게 부인한다. 기모토는 하야카와에게 알루르캥인지 묻고, 하야카와는 자신이 알루르캥이지만 기모토에게 지시한 적은 없으며 타치바나에게 지시받았다고 밝힌다. 기모토는 타치바나가 자신이라고 말한다.",
-N:"밤음 살해범으로 지목된 인물은 범행을 부인한다. 기모토는 알루르캥과 지시 관계를 제기하며, 범인을 경찰에 넘기는 것만으로 게임이 끝나지 않는다고 말한다. 이어 밤음의 영상 메시지와 마지막 미션으로 이어진다.",
-O:"아카네 살해범으로 지목된 인물은 범행을 강하게 부인한다. 기모토는 알루르캥과 지시 관계를 제기하고, 경찰에 범인을 넘기는 것만으로 게임이 끝나지 않는다고 말한다. 이어 마지막 미션으로 이어진다.",
-P:"두 사건 모두에서 범인으로 특정할 인물을 좁히지 못한 경우다. 기모토는 자신에게 지시한 사람이 이 자리에 있을 것이라고 말하며, 경찰이 범인을 잡더라도 뒤에서 웃는 사람이 있을 것이라고 덧붙인다. 이후 마지막 미션으로 이어진다."
+A:"기모토는 자신이 밤음 살해범이라고 지목된 것을 받아들이는 듯 말하며, 밤음의 얼굴을 태우라는 지시를 받았지만 스스로 판단해 실행했다고 밝힌다. 이어 하야카와를 ‘알루르캥’인지 추궁한다. 하야카와는 자신이 알루르캥이라고 인정하지만 기모토에게 지시한 적은 없고, 자신도 타치바나에게 지시받았다고 말한다.",
+B:"기모토는 밤음의 얼굴을 태우라는 지시를 받았으나 스스로 실행했다고 밝힌다. 이어 무야마에게 알루르캥인지 묻는 장면으로 이어진다.",
+C:"기모토는 밤음의 얼굴을 태우라는 지시를 받았으나 자신의 판단으로 계획을 실행했다고 밝힌다. 이후 아카네 살해범으로 지목된 인물에게 지시 여부를 묻고, 그 인물은 부인한다.",
+D:"기모토는 밤음 살해범으로 지목된 것을 받아들이는 듯 말하고, 아카네 쪽 범인은 도주한 것 같다며 비꼰다. 자신에게 지시한 사람이 이 안에 있을 것이라며 게임은 끝나지 않았다고 선언한다.",
+E:"하야카와는 자신은 범인이 아니며 추리가 틀렸다고 주장한다. 타치바나라는 인물의 지시로 아카네의 시신에 약간 손을 댔다고 밝히고, 자신에게 지시한 사람이 누구인지 되묻는다.",
+F:"하야카와는 자신은 범인이 아니며 타치바나의 지시로 아카네의 시신에 손을 댔다고 말한다. 범인은 도주한 듯하다며 축하하고, 자신에게 지시한 사람이 이 안에 있을 것이라고 말한다.",
+G:"무야마는 아카네를 죽인 사람이 자신이라고 인정한다. 자신의 정의를 따랐으며, 아카네가 만든 ‘에시오의 가르침’을 해체하고 린과 고통받는 사람들을 구할 시간이 필요하다고 말한다.",
+H:"무츠야마는 아카네 살해를 인정하지만, 밤음 사건의 범인으로 지목된 인물은 도주했다고 말한다. 자신은 밤음 살해와 무관하며, 이들을 초대한 인물이 이 안에 있다고 지목한다.",
+I:"기모토는 아카네 살해 동기가 없다며 범행을 부인한다. 이어 하야카와가 자신이 알루르캥이라고 밝히지만 기모토에게 지시한 적은 없고 타치바나에게 지시받았다고 말한다.",
+J:"기모토는 아카네를 죽일 동기가 없다며 부인한다. 이어 밤음 살해범으로 지목된 인물에게 알루르캥 또는 지시 관계를 추궁하고, 범인 지목만으로는 게임이 끝나지 않았다고 말한다.",
+K:"기모토가 밤음 살해범으로 지목되는 경우의 전체 엔딩이다. 폭탄 해제에 실패해 천칭관이 폭발하는 흐름으로 이어진다.",
+L:"밤음·아카네 살해범으로 지목된 인물들이 강하게 부인한다. 기모토가 알루르캥과 타치바나의 지시 관계를 제기하고, 밤음의 영상 메시지를 통해 폭탄 해제 마지막 미션이 시작된다.",
+M:"밤음·아카네 살해범으로 지목된 인물들이 범행을 부인한다. 기모토가 알루르캥과 타치바나의 관계를 추궁하며 마지막 미션으로 이어진다.",
+N:"밤음 살해범으로 지목된 인물이 강하게 부인한다. 기모토가 모든 수수께끼를 풀어야 한다고 주장하고, 밤음의 영상 메시지로 마지막 미션이 시작된다.",
+O:"아카네 사건에서 범인으로 지목된 인물이 강하게 부인한다. 기모토가 알루르캥과 지시 관계를 제기하고, 밤음의 영상 메시지를 통해 폭탄 해제 마지막 미션으로 이어진다.",
+P:"두 사건 모두 범인을 특정하지 못한 상황이다. 기모토는 자신에게 지시한 사람이 이들 가운데 있을 것이라고 말하며, 경찰이 범인을 체포하더라도 배후에서 웃는 인물이 있을 수 있다고 암시한다. 이후 마지막 미션으로 이어진다."
 };
-let state={step:0,first:null,second:null,place:null,code:"",bomb:null};
+let state={step:0,first:null,second:null,place:null,code:"",bomb:null,ending:null};
 const app=document.getElementById("app");
 function prog(n){document.querySelectorAll("#progress span").forEach((x,i)=>x.classList.toggle("on",i<=n));}
 function render(){
@@ -68,10 +71,35 @@ prog(state.step);
 if(state.step===0){app.innerHTML=`<div class="card"><span class="tag">STEP 01</span><h2>첫 번째 사건 — 밤음 살해범은?</h2><p class="muted">투표 결과를 기준으로 범인을 선택하세요. 원본 조건은 3표 이상이면서 단독 최다 득표입니다.</p><div class="choices">${suspects.map((s,i)=>`<button class="${state.first===i?'selected':''}" onclick="pick('first',${i})">${i+1}. ${s}</button>`).join("")}</div><div class="actions"><button class="primary" onclick="next(1)" ${state.first===null?'disabled':''}>다음 단계</button></div></div>`}
 if(state.step===1){app.innerHTML=`<div class="card"><span class="tag">STEP 02</span><h2>두 번째 사건 — 아카네 살해범은?</h2><p class="muted">첫 번째 선택: ${suspects[state.first]}</p><div class="choices">${suspects.map((s,i)=>`<button class="${state.second===i?'selected':''}" onclick="pick('second',${i})">${i+1}. ${s}</button>`).join("")}</div><div class="actions"><button class="ghost" onclick="next(0)">이전</button><button class="primary" onclick="next(2)" ${state.second===null?'disabled':''}>결과 확인</button></div></div>`}
 if(state.step===2){let k=`${state.first+1}-${state.second+1}`,sc=sceneMap[k]||"확인 필요";app.innerHTML=`<div class="card"><span class="tag">STEP 03 · SCENE ${sc}</span><h2>두 선택의 결과</h2><p>첫 번째 사건: <b>${suspects[state.first]}</b><br>두 번째 사건: <b>${suspects[state.second]}</b></p><div class="scene">${sceneText[sc]||"이 조합의 원문 장면 확인이 필요합니다."}</div><p class="small">원본 장면 분기: ${k} → Scene ${sc}</p><div class="actions"><button class="ghost" onclick="next(1)">선택 수정</button><button class="primary" onclick="next(3)">마지막 미션</button></div></div>`}
-if(state.step===3){app.innerHTML=`<div class="card"><span class="tag">STEP 04 · LAST MISSION</span><h2>폭탄이 있는 장소는?</h2><p class="muted">남은 시간은 5분. 모두가 정보를 공유하고 장소와 5자리 해제 키를 결정합니다.</p><div class="choices">${["홀 1층","상皿실","천칭 왼쪽 (승하차 쪽)","천칭 오른쪽 (마네킹 쪽)","상皿실 아래","다이닝","숙박동 1층","숙박동 2층","다락 (숙박동 3층)"].map((s,i)=>`<button class="${state.place===i?'selected':''}" onclick="pick('place',${i})">${i+1}. ${s}</button>`).join("")}</div><h3>5자리 해제 키</h3><input maxlength="5" inputmode="numeric" placeholder="숫자 5자리 입력" value="${state.code}" oninput="state.code=this.value.replace(/\\D/g,'').slice(0,5)"><div class="actions"><button class="ghost" onclick="next(2)">이전</button><button class="primary" onclick="next(4)" ${state.place===null||state.code.length!==5?'disabled':''}>결과 확인</button></div></div>`}
+if(state.step===3){app.innerHTML=`<div class="card"><span class="tag">STEP 04 · LAST MISSION</span><h2>폭탄이 있는 장소는?</h2><p class="muted">남은 시간은 5분. 모두가 정보를 공유하고 장소와 5자리 해제 키를 결정합니다.</p><div class="choices">${["홀 1층","상판실","천칭 왼쪽 (승하차 쪽)","천칭 오른쪽 (마네킹 쪽)","상판실 아래","다이닝","숙박동 1층","숙박동 2층","다락 (숙박동 3층)"].map((s,i)=>`<button class="${state.place===i?'selected':''}" onclick="pick('place',${i})">${i+1}. ${s}</button>`).join("")}</div><h3>5자리 해제 키</h3><input maxlength="5" inputmode="numeric" placeholder="숫자 5자리 입력" value="${state.code}" oninput="state.code=this.value.replace(/\\D/g,'').slice(0,5)"><div class="actions"><button class="ghost" onclick="next(2)">이전</button><button class="primary" onclick="next(4)" ${state.place===null||state.code.length!==5?'disabled':''}>결과 확인</button></div></div>`}
 if(state.step===4){const correct=state.place===3&&state.code==="49979";state.bomb=correct;app.innerHTML=`<div class="card"><span class="tag">STEP 05 · BOMB RESULT</span><h2>${correct?'폭탄 해제 성공':'폭탄 해제 실패'}</h2><p>${correct?'정답 장소와 해제 키를 맞혔습니다.':'장소 또는 해제 키가 원본 정답과 일치하지 않습니다.'}</p><div class="scene">${correct?'천칭 오른쪽 마네킹의 가슴 부분에서 폭탄을 발견합니다. 50,000g에서 영혼의 무게 21g을 빼면 49,979g, 즉 49979입니다.':'타이머가 멈추지 않습니다. 모두 서둘러 천칭관 밖으로 대피하고, 폭발로 인해 상금 총액과 건물의 상태에 영향이 생깁니다.'}</div><h3>개인 엔딩으로</h3><p class="muted">원본은 플레이어별 목표 달성·보상 목표 및 범인 투표/트릭 해명 결과를 추가로 판정합니다. 아래에서 해당 조건을 확인할 수 있습니다.</p><div class="actions"><button class="primary" onclick="next(5)">개인 엔딩 조건 확인</button><button class="ghost" onclick="reset()">처음부터 다시</button></div></div>`}
-if(state.step===5){app.innerHTML=`<div class="card"><span class="tag">STEP 06 · PERSONAL ENDINGS</span><h2>개인 엔딩 판정</h2><p class="muted">원본 공식 페이지에서 확인한 캐릭터별 조건입니다. 각 항목을 펼쳐 확인하고, 플레이 결과에 맞는 엔딩 분기를 선택하세요.</p><h3>菜華 栞 & ソイル</h3><p>각자 개인 목표 달성 여부 × 상금 목표 달성 여부로 4갈래입니다.</p><div class="scene">① 개인 목표 달성 + 상금 목표 달성<br>② 개인 목표 달성 + 상금 목표 미달<br>③ 개인 목표 미달 + 상금 목표 달성<br>④ 개인 목표 미달 + 상금 목표 미달</div><h3>木本 圭</h3><p>밤음 살해범 투표에서 기모토가 3표 이상 단독 최다 득표했는지, 그리고 상皿실 밀실 트릭이 해명되었는지 판정합니다.</p><div class="scene">① 기모토가 3표 이상 단독 최다 득표 + 상皿실 밀실 트릭 해명<br>② 위 조건 외</div><h3>六山 真美 & 早川 英人</h3><p>각자 개인 목표 달성 여부 × 상금 목표 달성 여부로 4갈래입니다.</p><div class="scene">① 개인 목표 달성 + 상금 목표 달성<br>② 개인 목표 달성 + 상금 목표 미달<br>③ 개인 목표 미달 + 상금 목표 달성<br>④ 개인 목표 미달 + 상금 목표 미달</div><h3>陸田 ルネ & 常幸 貴美</h3><p>常幸은 개인 목표·상금 목표 조합으로 4갈래입니다. 陸田은 그림자 주최자가 누구인지 특정한 인원 수와 폭탄 해제 결과로 판정합니다.</p><div class="scene">陸田 개인 목표 달성: 菜華·木本·ソイル·早川·六山 중 그림자 주최자를 2명 이하로 특정<br>陸田 개인 목표 미달: 위 5명 중 3명 이상으로 특정<br>각각 폭탄 해제 / 폭탄 폭발과 조합되어 4갈래</div><p class="small">현재 구현은 조건표까지 반영했습니다. 캐릭터별 개별 엔딩의 전체 서사 대사는 별도 번역·반영 단계입니다.</p><div class="actions"><button class="ghost" onclick="next(4)">이전</button><button class="primary" onclick="reset()">처음부터 다시</button></div></div>`}
+if(state.step===5){
+const cards=[
+['saika','사이카 시오리','소일','개인 목표 × 상금 목표','4개 결과 분기','두 인물의 목표 달성 여부를 각각 조합해 엔딩이 갈립니다.'],
+['kimoto','기모토 케이','','범인 지목 × 밀실 트릭 해명','2개 결과 분기','밤음 사건에서 기모토가 3표 이상 단독 최다 득표인지, 상판실 밀실 트릭을 해명했는지가 기준입니다.'],
+['mutsuyama','무츠야마 마미','하야카와 히데토','개인 목표 × 상금 목표','4개 결과 분기','두 인물의 개인 목표와 상금 목표 달성 여부를 각각 확인합니다.'],
+['rikuta','리쿠타 루네','','주최자 특정 인원 × 폭탄 결과','4개 결과 분기','그림자 주최자를 5명 중 몇 명 특정했는지와 폭탄 해제 성공 여부를 조합합니다.'],
+['tsuneyuki','츠네유키 키미','','개인 목표 × 상금 목표','4개 결과 분기','개인 목표와 상금 목표 달성 여부의 조합으로 나뉩니다.']
+];
+app.innerHTML=`<div class="page-intro"><span class="tag">PERSONAL ENDINGS</span><p class="eyebrow">THE FINAL CHAPTER</p><h2>개인 엔딩 아카이브</h2><p class="muted">캐릭터를 선택하면 공식 분기 조건과 엔딩 페이지 구성을 확인할 수 있습니다.</p></div><div class="ending-grid">${cards.map((c,i)=>`<button class="ending-card" onclick="openEnding('${c[0]}')"><span class="ending-no">0${i+1} / CHARACTER FILE</span><strong>${c[1]}${c[2]?' <i>＆</i> '+c[2]:''}</strong><span class="ending-rule">${c[3]}</span><span class="ending-count">${c[4]}　↗</span><small>${c[5]}</small></button>`).join('')}</div><div class="card note-card"><h3>열람 안내</h3><p>공식 사이트에서 확인한 조건은 조건 그대로 표시합니다. 개별 엔딩의 전체 대사는 아직 모두 한국어로 옮기지 않았으므로, 스토리 요약과 원문 확인 상태를 구분해 두었습니다.</p></div><div class="actions"><button class="ghost" onclick="next(4)">폭탄 결과로</button><button class="primary" onclick="reset()">처음부터 다시</button></div>`;
 }
+if(state.step===6){renderEndingDetail();}
+
+}
+
+const endingDetails={
+saika:{title:'사이카 시오리 & 소일',type:'2인 연동 엔딩',condition:'사이카와 소일 각각의 개인 목표 달성 여부와 상금 목표 달성 여부를 조합합니다. 두 조건의 성공/실패 조합에 따라 총 4개 결과가 존재합니다.',branches:[['개인 목표 달성','상금 목표 달성','A'],['개인 목표 달성','상금 목표 미달성','B'],['개인 목표 미달성','상금 목표 달성','C'],['개인 목표 미달성','상금 목표 미달성','D']],summary:'이 판정표는 사이카와 소일 각각에 적용됩니다. 확인된 엔딩 일부에서는 사이카가 탐정 사무소를 운영하고 소일이 경호 업무를 그만둔 뒤 새로운 방식으로 함께하거나 각자의 길을 걷는 후일담이 나옵니다. 세부 차이는 각 분기 원문을 기준으로 추가 번역해야 합니다.',source:'공식 하위 페이지 S&S A–D / E–H / I–L / M–P 확인'},
+kimoto:{title:'기모토 케이',type:'단독 엔딩',condition:'밤음 살해범 투표에서 기모토가 3표 이상 단독 최다 득표인지, 그리고 상판실 밀실 트릭을 해명했는지를 판정합니다.',branches:[['기모토가 3표 이상 단독 최다','밀실 트릭 해명','A'],['그 외 투표 결과 또는 트릭 미해명','조건 불충족','B']],summary:'엔딩은 범인 지목과 밀실 트릭 해명 여부에 따라 갈립니다. 현재 이 페이지에는 공식 분기 조건만 반영했으며, 각 결과의 전체 후일담은 원문 대조가 필요합니다.',source:'공식 하위 페이지 K A–D / E–H 확인'},
+mutsuyama:{title:'무츠야마 마미 & 하야카와 히데토',type:'2인 연동 엔딩',condition:'무츠야마와 하야카와 각각의 개인 목표 및 상금 목표 달성 여부를 조합합니다. 캐릭터별로 4개 결과 분기가 있습니다.',branches:[['개인 목표 달성','상금 목표 달성','A'],['개인 목표 달성','상금 목표 미달성','B'],['개인 목표 미달성','상금 목표 달성','C'],['개인 목표 미달성','상금 목표 미달성','D']],summary:'두 인물의 목표 판정에 따라 후일담이 달라집니다. 현재는 공식 분기 구조를 먼저 정리했으며, 각 엔딩의 서사 내용은 원문 확인 후 채울 예정입니다.',source:'공식 하위 페이지 M&H A–H / I–P 확인'},
+rikuta:{title:'리쿠타 루네',type:'단독 엔딩 · 폭탄 결과 연동',condition:'사이카·기모토·소일·하야카와·무츠야마 5명 중 그림자 주최자를 2명 이하로 특정하면 개인 목표 달성, 3명 이상 특정하면 미달성입니다. 여기에 폭탄 해제 성공/실패가 결합됩니다.',branches:[['2명 이하 특정','폭탄 해제 성공','A'],['2명 이하 특정','폭탄 폭발','B'],['3명 이상 특정','폭탄 해제 성공','C'],['3명 이상 특정','폭탄 폭발','D']],summary:'개인 목표 판정과 폭탄 결과를 교차해 4개 결과가 만들어집니다. 세부 후일담은 공식 하위 페이지의 각 분기 원문을 기준으로 추가해야 합니다.',source:'공식 하위 페이지 R&T A–D / E–H / I–L / M–P 확인'},
+tsuneyuki:{title:'츠네유키 키미',type:'단독 엔딩',condition:'개인 목표 달성 여부와 상금 목표 달성 여부를 조합해 4개 결과로 나뉩니다.',branches:[['개인 목표 달성','상금 목표 달성','A'],['개인 목표 달성','상금 목표 미달성','B'],['개인 목표 미달성','상금 목표 달성','C'],['개인 목표 미달성','상금 목표 미달성','D']],summary:'공식 분기 페이지에서 4개 결과 구조를 확인했습니다. 구체적인 개인 목표의 판정 문구와 각 후일담은 원문을 더 대조해 확정해야 합니다.',source:'공식 하위 페이지 R&T A–D / E–H / I–L / M–P 확인'}
+};
+function openEnding(id){state.ending=id;state.step=6;render();}
+function renderEndingDetail(){
+const d=endingDetails[state.ending];if(!d){state.step=5;render();return;}
+app.innerHTML=`<div class="detail-head"><button class="back-link" onclick="next(5)">← 엔딩 아카이브</button><span class="tag">CHARACTER ENDING FILE</span><p class="eyebrow">PERSONAL ROUTE / ${d.type}</p><h2>${d.title}</h2><p class="muted">공식 페이지의 판정 구조를 기준으로 정리한 세부 페이지입니다.</p></div><section class="detail-section"><div class="section-index">01 / ROUTE CONDITION</div><h3>엔딩 분기 조건</h3><p>${d.condition}</p></section><section class="detail-section"><div class="section-index">02 / BRANCHES</div><h3>결과 분기</h3><p class="branch-intro">${state.ending==='saika'||state.ending==='mutsuyama'?'아래 판정 조합은 두 캐릭터 각각의 엔딩에 개별 적용됩니다.':''}</p><div class="branch-list">${d.branches.map((b,i)=>`<article class="branch-row"><div class="branch-letter">${b[2]}</div><div><strong>분기 ${b[2]}</strong><p>${b[0]}<span class="branch-divider">×</span>${b[1]}</p></div><span class="branch-status">${i<d.branches.length?'조건표':''}</span></article>`).join('')}</div></section><section class="detail-section"><div class="section-index">03 / STORY NOTES</div><h3>스토리 메모</h3><p>${d.summary}</p><div class="source-note"><span>원문 확인</span><strong>${d.source}</strong><small>전체 대사 번역 완료 상태가 아닙니다. 원문 확인 전에는 스토리 전문으로 간주하지 마세요.</small></div></section><div class="actions"><button class="ghost" onclick="next(5)">다른 캐릭터 보기</button><button class="primary" onclick="reset()">처음부터 다시</button></div>`;
+}
+
 function pick(k,v){state[k]=v;render();}
 function next(n){state.step=n;render();}
 function reset(){state={step:0,first:null,second:null,place:null,code:"",bomb:null};render();}
