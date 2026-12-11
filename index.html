@@ -4,7 +4,7 @@
 .top{height:8px;background:#e8e8e8}.wrap{max-width:900px;margin:0 auto;padding:0 24px}
 header{padding:42px 0 26px;border-bottom:1px solid #dadce0}
 .site{font-size:13px;color:#5f6368;margin-bottom:12px}.title{font-size:30px;font-weight:400;line-height:1.3;margin:0 0 8px;color:#202124}.sub{font-size:14px;color:#5f6368}
-main{padding:32px 0 60px;max-width:760px}.text{margin:0 0 22px;white-space:pre-line}.quote{margin:26px 0;padding-left:18px;border-left:3px solid #dadce0;color:#3c4043}
+main{padding:32px 0 60px;max-width:760px}.text{margin:0 0 22px;white-space:pre-line}.quote{margin:22px 0;padding-left:0;color:#3c4043}.quote b{font-weight:500;color:#202124}
 h2{font-size:21px;font-weight:500;margin:34px 0 16px}h3{font-size:17px;font-weight:500;margin:26px 0 10px}
 a.choice{display:block;color:#1a73e8;text-decoration:none;padding:9px 0;border-bottom:1px solid #f1f3f4}a.choice:hover{text-decoration:underline}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}.btn{border:1px solid #dadce0;border-radius:4px;background:white;color:#1a73e8;padding:9px 16px;text-decoration:none;font-size:14px;cursor:pointer}
@@ -22,7 +22,12 @@ function link(label,fn){let a=el('a','choice',label);a.href='#';a.onclick=e=>{e.
 function reset(t){title.textContent=t;app.innerHTML=''}
 function start(){first=null;second=null;reset('라스트씬 & 엔딩');app.appendChild(el('p','text','菜華「多数決で犯人を決めるとは、違和感がありますね。とはいえ」\\n\\n투표 결과를 정리합니다. 각 사건에서 3표 이상을 얻으면서 단독 최다 득표를 받은 인물이 있다면 선택하세요.'));app.appendChild(el('h2','', '야네 살해 사건의 범인은?'));D.suspects.forEach((s,i)=>link('①②③④⑤⑥⑦⑧'.charAt(i)+'　'+s,()=>{first=i;chooseSecond()}))}
 function chooseSecond(){reset('아카네 살해 사건');app.appendChild(el('p','text','첫 번째 사건의 지목 결과를 확인했습니다. 이어서 아카네 살해 사건의 범인을 선택하세요.'));D.suspects.forEach((s,i)=>link('①②③④⑤⑥⑦⑧'.charAt(i)+'　'+s,()=>{second=i;showScene()}))}
-function showScene(){let key=(first+1)+'-'+(second+1),scene=D.scene_map[key];reset('Scene '+scene);app.appendChild(el('p','text',D.scene_summaries[scene]));if(['J','L','N','O','P'].includes(scene)){app.appendChild(el('h2','','마지막 미션'));app.appendChild(el('p','text','폭탄이 저택 어딘가에 설치되어 있습니다. 폭탄의 위치와 5자리 비밀번호를 찾아 입력하세요. 개인 목표도 마지막까지 수행해야 합니다.'));let b=el('button','btn','폭탄 위치 찾기');b.onclick=showBomb;app.appendChild(b)}else{let b=el('button','btn','다음');b.onclick=showBomb;app.appendChild(b)}}
+function showScene(){let key=(first+1)+'-'+(second+1),scene=D.scene_map[key];reset('Scene '+scene);
+let paragraphs=D.scene_text&&D.scene_text[scene];
+if(paragraphs){paragraphs.forEach(item=>{if(item.speaker){let q=el('p','quote');q.appendChild(el('b','',item.speaker+'「'));q.appendChild(document.createTextNode(item.text+'」'));app.appendChild(q)}else app.appendChild(el('p','text',item.text))})}
+else app.appendChild(el('p','text',D.scene_summaries[scene]));
+if(['J','L','N','O','P'].includes(scene)){app.appendChild(el('h2','','Last Mission'));D.last_mission.forEach((m,i)=>app.appendChild(el('p','text','・'+m)));let b=el('button','btn','폭탄 위치 선택');b.onclick=showBomb;app.appendChild(b)}
+else{let b=el('button','btn','다음');b.onclick=showBomb;app.appendChild(b)}}
 function showBomb(){reset('폭탄 해제 구역 찾기');app.appendChild(el('p','text','폭탄이 숨겨진 장소를 선택하세요.'));D.bomb_locations.forEach((s,i)=>link((i+1)+'　'+s,()=>{let ok=i+1===D.correct_bomb_location;reset('폭탄 해제');app.appendChild(el('p','text',ok?'폭탄이 있는 장소를 찾았습니다. 비밀번호 5자리를 입력하세요.':'이곳에는 폭탄이 없습니다. 원작의 진행 규칙에 따라 결과를 확인하세요.'));if(ok){let input=el('input');input.placeholder='5자리 비밀번호';input.maxLength=5;app.appendChild(input);let b=el('button','btn','입력');b.onclick=()=>ending(input.value);app.appendChild(b)}else{let b=el('button','btn','엔딩 확인');b.onclick=()=>ending('');app.appendChild(b)}}))}
 function ending(code){reset('엔딩');let ok=code===D.correct_code;app.appendChild(el('h2','',ok?'폭탄 해제 성공':'폭탄 해제 실패'));app.appendChild(el('p','text',ok?'폭탄의 타이머가 멈췄습니다. 모두 무사히 탈출했고 경찰의 수사가 시작됩니다.':'폭탄을 멈추지 못했습니다. 저택의 천칭 장치가 폭발로 파손되고 사건 수사는 더욱 어려워집니다.'));app.appendChild(el('p','small','원본 공식 사이트에는 이 결과 뒤에 캐릭터별 개인 엔딩 페이지가 연결됩니다. 해당 후일담 전문은 원문 페이지별로 추가 반영해야 합니다.'));let b=el('button','btn','처음으로');b.onclick=start;app.appendChild(b)}
 start();
