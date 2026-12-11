@@ -1,0 +1,80 @@
+{
+  "project": "천칭관의 살인",
+  "source_url": "https://sites.google.com/view/tenbinkan",
+  "status": "template_only_source_content_required",
+  "notes": [
+    "Do not invent dialogue, answers, bomb location/code, player objectives, rewards, or endings.",
+    "The 8x8 suspect-pair branch map must be transcribed from the official ending pages.",
+    "Korean character-name mappings must be confirmed against the user's Korean source materials."
+  ],
+  "suspects": [
+    {
+      "id": 1,
+      "jp": "菜華 栞",
+      "ko": null
+    },
+    {
+      "id": 2,
+      "jp": "木本 圭",
+      "ko": null
+    },
+    {
+      "id": 3,
+      "jp": "ソイル",
+      "ko": null
+    },
+    {
+      "id": 4,
+      "jp": "常幸 貴美",
+      "ko": null
+    },
+    {
+      "id": 5,
+      "jp": "早川 英人",
+      "ko": null
+    },
+    {
+      "id": 6,
+      "jp": "六山 真美",
+      "ko": null
+    },
+    {
+      "id": 7,
+      "jp": "陸田 ルネ",
+      "ko": null
+    },
+    {
+      "id": 8,
+      "jp": "上記①～⑦以外",
+      "ko": "①~⑦ 이외"
+    }
+  ],
+  "first_case": {
+    "victim_jp": "夜音",
+    "victim_ko": null,
+    "vote_rule": "3표 이상이며 단독 최다 득표"
+  },
+  "second_case": {
+    "victim_jp": "茜",
+    "victim_ko": null,
+    "vote_rule": "3표 이상이며 단독 최다 득표"
+  },
+  "middle_scenes": {
+    "required_combinations": 64,
+    "entries": [],
+    "entry_schema": {
+      "first_suspect_id": 1,
+      "second_suspect_id": 1,
+      "scene_id": null,
+      "dialogue_ko": null,
+      "source_page": null
+    }
+  },
+  "bomb": {
+    "correct_area_ko": null,
+    "code": null,
+    "source_page": null
+  },
+  "players": [],
+  "individual_endings": []
+}

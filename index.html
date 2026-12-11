@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<title>천칭관의 살인 | 라스트 씬 & 엔딩</title>
+<style>
+:root{--bg:#12141c;--panel:#1c202c;--panel2:#242a38;--line:#3b4355;--ink:#f3f0e8;--muted:#b5bdca;--gold:#d8bd83;--red:#bd7777;--green:#91b69c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#2b3040 0,#12141c 58%);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{padding:34px 18px 26px;text-align:center;border-bottom:1px solid #343b4c;background:#10131acc}
+.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:.74rem;font-weight:800}
+h1{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:500;letter-spacing:.08em;margin:8px 0}
+header p{color:var(--muted);margin:0}
+main{width:min(920px,calc(100% - 28px));margin:26px auto 64px}
+.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:22px}.progress span{height:5px;background:#3a4050;border-radius:8px}.progress span.active{background:var(--gold)}
+.card{background:linear-gradient(145deg,#222838,#191e29);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 35px #0004}
+.step{font-size:.76rem;color:var(--gold);letter-spacing:.15em;font-weight:800}
+h2{font-size:1.45rem;margin:6px 0 8px}.desc{color:var(--muted);margin:0 0 20px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.option{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;border-radius:11px;border:1px solid var(--line);background:#171c27;color:var(--ink);cursor:pointer;font:inherit}
+.option:hover{border-color:var(--gold)}.option.selected{border-color:var(--gold);background:#3a3540}
+.num{display:grid;place-items:center;flex:0 0 31px;height:31px;border-radius:50%;background:#30384a;color:var(--gold);font-weight:800}
+.note{margin-top:18px;padding:13px 15px;border-left:3px solid var(--gold);background:#ffffff08;color:var(--muted);font-size:.9rem}
+.scene{white-space:pre-wrap;background:#121722;border:1px solid #343c50;border-radius:12px;padding:20px;min-height:135px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:9px;padding:11px 18px;background:#252c3c;color:var(--ink);cursor:pointer;font:inherit}.btn.primary{background:var(--gold);color:#211d17;border-color:var(--gold);font-weight:800}.btn:disabled{opacity:.35;cursor:not-allowed}
+.field{display:grid;gap:7px;margin:14px 0}.field label{color:var(--muted);font-size:.9rem}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#111722;color:var(--ink);font:inherit}
+.field textarea{min-height:130px;resize:vertical}.check{display:flex;gap:10px;padding:12px;border-bottom:1px solid #343b50}.check input{margin-top:6px;accent-color:var(--gold)}
+.small{font-size:.82rem;color:var(--muted)}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 10px;color:var(--muted);font-size:.78rem}
+footer{text-align:center;color:#7f899d;padding:0 20px 28px;font-size:.8rem}
+@media(max-width:560px){.options{grid-template-columns:1fr}.progress{gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">THE BALANCE TOWER</div><h1>천칭관의 살인</h1><p>라스트 씬 & 엔딩 · GM 진행 페이지</p></header>
+<main>
+ <div class="progress" aria-label="진행 단계"><span class="active"></span><span></span><span></span><span></span><span></span></div>
+ <section class="card" id="app" aria-live="polite"></section>
+</main>
+<footer>한국어판 작업본 · 진행 상황은 이 브라우저에 저장됩니다.</footer>
+<script>
+const characters=[
+ {jp:"菜華 栞",ko:"인물 ①"},{jp:"木本 圭",ko:"인물 ②"},{jp:"ソイル",ko:"인물 ③"},
+ {jp:"常幸 貴美",ko:"인물 ④"},{jp:"早川 英人",ko:"인물 ⑤"},{jp:"六山 真美",ko:"인물 ⑥"},
+ {jp:"陸田 ルネ",ko:"인물 ⑦"},{jp:"上記①～⑦以外",ko:"①~⑦ 이외"}
+];
+const state={step:0,first:null,second:null,area:"",code:"",playerNotes:""};
+const app=document.getElementById("app");
+const stepNames=["첫 번째 사건 범인 지목","두 번째 사건 범인 지목","조합별 중간 대사","폭탄 해제 구역","개별 목표 및 엔딩"];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function save(){try{localStorage.setItem("balanceTowerKo",JSON.stringify(state))}catch(e){}}
+function bar(){document.querySelectorAll(".progress span").forEach((n,i)=>n.classList.toggle("active",i<=state.step))}
+function selection(which){
+ const val=state[which];
+ return '<div class="options">'+characters.map((c,i)=>'<button class="option '+(val===i?'selected':'')+'" data-pick="'+i+'"><span class="num">'+(i+1)+'</span><span><strong>'+c.ko+'</strong><br><span class="small">'+c.jp+'</span></span></button>').join("")+'</div>';
+}
+function render(){
+ bar();let html="";
+ if(state.step<2){
+  const which=state.step===0?"first":"second";
+  html='<div class="step">STEP '+(state.step+1)+' / 5</div><h2>'+stepNames[state.step]+'</h2><p class="desc">'+(state.step===0?"첫 번째 사건(夜音)의 범인으로 지목할 인물을 선택해 주세요.":"두 번째 사건(茜)의 범인으로 지목할 인물을 선택해 주세요.")+'</p>'+selection(which)+'<div class="note">원작에서 확인된 지목 조건: 해당 인물이 3표 이상을 얻고 단독 최다 득표여야 합니다. 인물의 한국어 표기는 원문 대조 전이므로 번호로 표시했습니다.</div><div class="actions"><button class="btn" data-back '+(state.step===0?'disabled':'')+'>이전</button><button class="btn primary" data-next '+(state[which]===null?'disabled':'')+'>다음 단계</button></div>';
+ }else if(state.step===2){
+  const a=state.first===null?"미선택":characters[state.first].ko+" ("+characters[state.first].jp+")";
+  const b=state.second===null?"미선택":characters[state.second].ko+" ("+characters[state.second].jp+")";
+  html='<div class="step">STEP 3 / 5</div><h2>'+stepNames[2]+'</h2><p class="desc">두 사건의 지목 결과 조합에 해당하는 중간 장면을 확인합니다.</p><div class="scene">첫 번째 지목: '+a+'\\n두 번째 지목: '+b+'\\n\\n[원작 분기 대사 미반영]\\n해당 조합의 일본어 원문과 한국어 번역을 대조한 뒤 이 영역에 표시합니다.</div><div class="note">분기 대사는 원작 확인 전까지 임의로 생성하지 않습니다. 8 × 8개 조합의 실제 장면 연결표가 필요합니다.</div><div class="actions"><button class="btn" data-back>이전</button><button class="btn primary" data-next>폭탄 해제 단계로</button></div>';
+ }else if(state.step===3){
+  html='<div class="step">STEP 4 / 5</div><h2>'+stepNames[3]+'</h2><p class="desc">폭탄이 설치된 구역을 찾습니다. 정답 구역일 때에만 원작의 해제 번호를 입력하도록 구현할 예정입니다.</p><div class="field"><label for="area">GM 확인 구역</label><input id="area" value="'+esc(state.area)+'" placeholder="원작 확인 후 구역명 입력"></div><div class="field"><label for="code">해제 번호</label><input id="code" inputmode="numeric" value="'+esc(state.code)+'" placeholder="원작 정답 확인 후 입력"></div><div class="note">현재는 메모 기능만 제공하며 정답 판정은 비활성화되어 있습니다. 원작의 정답 구역과 번호가 확인되면 검증 로직을 연결합니다.</div><div class="actions"><button class="btn" data-back>이전</button><button class="btn primary" data-next>개별 목표 확인으로</button></div>';
+ }else{
+  html='<div class="step">STEP 5 / 5</div><h2>'+stepNames[4]+'</h2><p class="desc">플레이어별 목표 달성 여부와 보상 금액 조건을 확인한 뒤 해당 개인 엔딩으로 이동합니다.</p><div class="field"><label for="notes">플레이어별 목표 / 보상 확인 메모</label><textarea id="notes" placeholder="원작 조건표 확인 후 플레이어별로 기록">'+esc(state.playerNotes)+'</textarea></div><div class="note">개별 목표·금액·엔딩 조건은 원작 자료를 확인한 뒤 체크리스트와 엔딩 분기로 완성합니다. 현재 단계는 메모만 저장합니다.</div><div class="actions"><button class="btn" data-back>이전</button><button class="btn" data-reset>진행 초기화</button></div>';
+ }
+ app.innerHTML=html;
+ app.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{state[state.step===0?"first":"second"]=Number(b.dataset.pick);save();render()}));
+ app.querySelector("[data-next]")?.addEventListener("click",()=>{if(state.step<4){state.step++;save();render()}});
+ app.querySelector("[data-back]")?.addEventListener("click",()=>{if(state.step>0){state.step--;save();render()}});
+ app.querySelector("#area")?.addEventListener("input",e=>{state.area=e.target.value;save()});
+ app.querySelector("#code")?.addEventListener("input",e=>{state.code=e.target.value;save()});
+ app.querySelector("#notes")?.addEventListener("input",e=>{state.playerNotes=e.target.value;save()});
+ app.querySelector("[data-reset]")?.addEventListener("click",()=>{if(confirm("진행 상황을 초기화할까요?")){Object.assign(state,{step:0,first:null,second:null,area:"",code:"",playerNotes:""});save();render()}});
+}
+try{const old=JSON.parse(localStorage.getItem("balanceTowerKo")||"null");if(old&&typeof old==="object")Object.assign(state,old)}catch(e){}
+render();
+</script>
+</body></html>
