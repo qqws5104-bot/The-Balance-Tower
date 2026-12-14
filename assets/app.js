@@ -3,12 +3,34 @@ const content=window.TENBINKAN_CONTENT;
 const suspects=['사이카 시오리','기모토 케이','소일','츠네유키 다카미','하야카와 히데토','무야마 마미','리쿠다 르네','위의 ①~⑦ 이외'];
 const locations=['홀 1층','상사실','천칭의 왼쪽 (타고 내리는 쪽)','천칭의 오른쪽 (마네킹이 있는 쪽)','상판실 아래','다이닝룸','숙박동 1층','숙박동 2층','다락방 (숙박동 3층)'];
 // 웹게임 전용 가상 퍼즐 번호. 실제 장치와 연결되지 않음.
-const GAME_ONLY_CODE='16088';
+const GAME_ONLY_CODE='49979';
 let first=null,second=null,currentScene=null,selectedLocation=null,enteredCode='';
 let missionDeadline=0,missionTimerId=null;
 function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function choices(target,fn){const c=$(target);c.innerHTML='';suspects.forEach((name,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="num">${i+1}</span><span>${name}<small>3표 이상으로 단독 최다 득표</small></span>`;b.addEventListener('click',()=>fn(i+1));c.appendChild(b);});}
-function openScene(scene){currentScene=scene;$('#readerKicker').textContent='SCENE '+scene;$('#readerTitle').textContent='シーン '+scene+' · 장면 '+scene;$('#sceneCombo').textContent='원본 사이트 분기 조합: '+(content.sceneCombos[scene]||'');$('#readerText').textContent=content.scenes[scene]||'이 장면의 한국어 원문을 확인할 수 없습니다.';$('#readerPrev').disabled=true;$('#readerPage').textContent='1 / 1';show('reader');}
+const speakerColors=[
+  {names:['사이카 시오리','사이카'],color:'pc1'},
+  {names:['기모토 케이','기모토'],color:'pc2'},
+  {names:['소일'],color:'pc3'},
+  {names:['츠네유키 다카미','츠네유키'],color:'pc4'},
+  {names:['하야카와 히데토','하야카와'],color:'pc5'},
+  {names:['무야마 마미','무야마'],color:'pc6'},
+  {names:['리쿠다 르네','리쿠다'],color:'pc7'}
+];
+function escapeHTML(value){return value.replace(/[&<>\"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[ch]));}
+function colorizeDialogue(text){
+  return text.split('\n').map(line=>{
+    const match=line.match(/^\s*([^:“”\n]{1,24}):(?=\s|“|\")/);
+    if(!match)return escapeHTML(line);
+    const speaker=match[1].trim();
+    const group=speakerColors.find(item=>item.names.includes(speaker));
+    if(!group)return escapeHTML(line);
+    const prefix=line.slice(0,match.index);
+    const rest=line.slice(match.index+match[0].length);
+    return escapeHTML(prefix)+'<span class=\"speaker-name '+group.color+'\">'+escapeHTML(speaker)+'</span>:'+escapeHTML(rest);
+  }).join('\n');
+}
+function openScene(scene){currentScene=scene;$('#readerKicker').textContent='SCENE '+scene;$('#readerTitle').textContent='シーン '+scene+' · 장면 '+scene;$('#sceneCombo').textContent='원본 사이트 분기 조합: '+(content.sceneCombos[scene]||'');$('#readerText').innerHTML=colorizeDialogue(content.scenes[scene]||'이 장면의 한국어 원문을 확인할 수 없습니다.');$('#readerPrev').disabled=true;$('#readerPage').textContent='1 / 1';show('reader');}
 choices('#vote1Choices',n=>{first=n;show('vote2');});
 choices('#vote2Choices',n=>{second=n;const scene=content.sceneMap[first][second-1];openScene(scene);});
 $('#start').addEventListener('click',()=>{first=null;second=null;selectedLocation=null;enteredCode='';show('vote1');});

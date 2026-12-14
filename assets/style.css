@@ -11,3 +11,14 @@
 
 /* Five-minute mission countdown */
 .countdown-panel{display:flex;align-items:center;justify-content:space-between;margin:12px 0 18px;padding:12px 16px;background:#f0e9df;border:1px solid #c9b6a3;color:#51443b}.countdown-panel span{font-size:12px;letter-spacing:.08em}.countdown-panel strong{font:700 25px/1 monospace;letter-spacing:.08em;color:#9a352f;font-variant-numeric:tabular-nums}.countdown-panel.urgent strong{animation:timerPulse .7s infinite alternate}@keyframes timerPulse{to{opacity:.45}}
+
+
+/* Character dialogue colors from the Korean character sheets */
+.speaker-name{font-weight:700}
+.speaker-name.pc1{color:#d65bc8}
+.speaker-name.pc2{color:#d92727}
+.speaker-name.pc3{color:#263eb8}
+.speaker-name.pc4{color:#159a96}
+.speaker-name.pc5{color:#74338d}
+.speaker-name.pc6{color:#168c36}
+.speaker-name.pc7{color:#a58d16}
