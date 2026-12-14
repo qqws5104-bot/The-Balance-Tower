@@ -24,3 +24,4 @@
 .speaker-name.pc7{color:#a58d16}
 
 .ending-forms{display:grid;gap:14px;margin:22px 0}.ending-form-card{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;background:rgba(0,0,0,.18)}.ending-form-card h3{margin:0 0 12px}.ending-field{display:grid;gap:7px;margin:12px 0;font-size:.94rem}.ending-field select{width:100%;padding:12px;border-radius:8px;background:#f7f4ee;color:#222;border:1px solid #aaa;font:inherit}.ending-form-card h3{color:#f2e6d0}
+\n/* Last Mission intro and countdown screens */\n.mission-card .story-text p{margin:0 0 1.15rem;line-height:1.9;}\n.countdown-large{margin:2rem 0;padding:2rem 1rem;text-align:center;}\n.countdown-large strong{font-size:clamp(3rem,12vw,5rem);letter-spacing:.08em;display:block;margin-top:.5rem;}\n

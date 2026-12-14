@@ -37,8 +37,8 @@ choices('#vote2Choices',n=>{second=n;const scene=content.sceneMap[first][second-
 $('#start').addEventListener('click',()=>{first=null;second=null;selectedLocation=null;enteredCode='';show('vote1');});
 $('#backVote1').addEventListener('click',()=>show('vote1'));
 $('#readerPrev').addEventListener('click',()=>{});
-$('#readerNext').addEventListener('click',startMission);
-$('#toResults').addEventListener('click',startMission);
+$('#readerNext').addEventListener('click',()=>show('missionIntro'));
+$('#toResults').addEventListener('click',()=>show('missionIntro'));
 $('#showAllScenes').addEventListener('click',()=>show('sceneList'));
 $('#showResults').addEventListener('click',()=>show('results'));
 $('#backResults').addEventListener('click',()=>show('results'));
@@ -48,12 +48,14 @@ const results=[['outside','선택한 장소가 정답이 아닌 경우'],['succe
 const resultMenu=$('#resultMenu');results.forEach(([key,label])=>{const b=document.createElement('button');b.textContent=label+' →';b.addEventListener('click',()=>showEnding(key,label));resultMenu.appendChild(b);});
 function stopMissionTimer(){if(missionTimerId!==null){clearInterval(missionTimerId);missionTimerId=null;}}
 function showEnding(key,label){stopMissionTimer();$('#resultTitle').textContent=label;$('#resultText').textContent=content.results[key];if(key==='success'){$('#resultTitle').textContent='최종 인증 성공 · 가상 장치 해제 완료';$('#resultText').textContent=`인증번호가 확인되었습니다.\n\n패널의 표시등이 안정적인 초록빛으로 바뀌고, 가상 장치가 안전하게 정지되었다는 안내가 나타난다.\n\n사이카 시오리와 리쿠다 르네는 임무가 성공적으로 끝났음을 확인하고 모두에게 상황을 알렸다. 이제 천칭관을 떠날 수 있다.\n\n${content.results.success}`;}show('resultReader');}
-function updateMissionTimer(){const left=Math.max(0,missionDeadline-Date.now());const sec=Math.ceil(left/1000);const display=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');const a=$('#missionTimer'),b=$('#keypadTimer');if(a)a.textContent=display;if(b)b.textContent=display;if(left<=0){stopMissionTimer();showEnding('failure','시간 초과 · 마지막 임무 실패');}}
+function updateMissionTimer(){const left=Math.max(0,missionDeadline-Date.now());const sec=Math.ceil(left/1000);const display=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');['missionTimer','keypadTimer','countdownStartTimer'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=display;});if(left<=0){stopMissionTimer();showEnding('failure','시간 초과 · 마지막 임무 실패');}}
 function startMissionTimer(){stopMissionTimer();missionDeadline=Date.now()+5*60*1000;updateMissionTimer();missionTimerId=setInterval(updateMissionTimer,250);}
-function startMission(){selectedLocation=null;enteredCode='';buildLocations();show('mission');startMissionTimer();}
+function startMission(){selectedLocation=null;enteredCode='';buildLocations();startMissionTimer();show('mission');}
+$('#toMissionCountdown').addEventListener('click',()=>{show('missionCountdown');});
+$('#beginMission').addEventListener('click',startMission);
 function buildLocations(){const c=$('#locationChoices');c.innerHTML='';locations.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.location=String(i+1);b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><span>${v}</span>`;b.addEventListener('click',()=>{c.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedLocation=i+1;$('#missionError').textContent='';});c.appendChild(b);});}
 $('#locationSubmit').addEventListener('click',()=>{if(Date.now()>=missionDeadline){updateMissionTimer();return;}if(!selectedLocation){$('#missionError').textContent='장소를 먼저 선택해 주세요.';return;}if(selectedLocation!==4){showEnding('outside','선택한 장소가 정답이 아닌 경우');return;}enteredCode='';renderKeypad();show('keypad');});
-$('#missionBack').addEventListener('click',()=>show('reader'));
+$('#missionBack').addEventListener('click',()=>{stopMissionTimer();show('missionIntro');});
 function renderKeypad(){const display=enteredCode.padEnd(5,'_').split('').join(' ');$('#keypadDisplay').textContent=display;$('#keypadError').textContent='';}
 const keypad=$('#keypadButtons');for(let n=1;n<=9;n++){const b=document.createElement('button');b.type='button';b.className='key';b.textContent=String(n);b.addEventListener('click',()=>appendDigit(String(n)));keypad.appendChild(b);}const zero=document.createElement('button');zero.type='button';zero.className='key zero';zero.textContent='0';zero.addEventListener('click',()=>appendDigit('0'));keypad.appendChild(zero);
 function appendDigit(n){if(enteredCode.length<5){enteredCode+=n;renderKeypad();}}
