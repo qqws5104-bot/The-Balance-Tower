@@ -18,6 +18,7 @@ const speakerColors=[
   {names:['리쿠다 르네','리쿠다'],color:'pc7'}
 ];
 function escapeHTML(value){return value.replace(/[&<>\"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[ch]));}
+function colorizeInlineNames(text){let out=escapeHTML(text);for(const group of speakerColors){for(const name of group.names){out=out.replaceAll(name,'<span class=\"speaker-name '+group.color+'\">'+escapeHTML(name)+'</span>');}}return out;}
 function colorizeDialogue(text){
   return text.split('\n').map(line=>{
     const match=line.match(/^\s*([^:“”\n]{1,24}):(?=\s|“|\")/);
@@ -90,5 +91,5 @@ $('#showIndividualResults')?.addEventListener('click',()=>{
  endingQueue=[];for(const c of combos){const text=window.TENBINKAN_INDIVIDUAL_ENDINGS?.[c.src]?.[c.key];if(!text){alert(c.name+'의 해당 분기 원문을 찾을 수 없습니다: '+c.key);return;}endingQueue.push({name:c.name,text});}
  endingIndex=0;renderIndividualEnding();show('individualReader');
 });
-function renderIndividualEnding(){const item=endingQueue[endingIndex];$('#individualTitle').textContent=item.name+' · 개별 엔딩';$('#individualText').textContent=item.text;$('#individualPrev').disabled=endingIndex===0;$('#individualNext').disabled=endingIndex===endingQueue.length-1;}
+function renderIndividualEnding(){const item=endingQueue[endingIndex];$('#individualTitle').innerHTML=colorizeInlineNames(item.name)+' · 개별 엔딩';$('#individualText').innerHTML=colorizeDialogue(item.text);$('#individualPrev').disabled=endingIndex===0;$('#individualNext').disabled=endingIndex===endingQueue.length-1;}
 $('#individualPrev')?.addEventListener('click',()=>{if(endingIndex>0){endingIndex--;renderIndividualEnding();}});$('#individualNext')?.addEventListener('click',()=>{if(endingIndex<endingQueue.length-1){endingIndex++;renderIndividualEnding();}});$('#backIndividualForm')?.addEventListener('click',()=>show('individualEndings'));
