@@ -60,3 +60,35 @@ $('#keypadClear').addEventListener('click',()=>{enteredCode='';renderKeypad();})
 $('#keypadBack').addEventListener('click',()=>{enteredCode=enteredCode.slice(0,-1);renderKeypad();});
 $('#keypadSubmit').addEventListener('click',()=>{if(Date.now()>=missionDeadline){updateMissionTimer();return;}if(enteredCode.length!==5){$('#keypadError').textContent='5자리 숫자를 모두 입력해 주세요.';return;}if(enteredCode===GAME_ONLY_CODE){showEnding('success','마지막 임무 성공');}else{showEnding('failure','마지막 임무 실패');}});
 $('#homeLink').addEventListener('click',e=>{e.preventDefault();show('home');});
+
+// 개별 엔딩 판정 및 원문 페이지 연결
+const endingDefs=[
+ {id:'saika',name:'사이카 시오리',fields:[['goal','개인 목표','달성','미달'],['prize','상금 목표','달성','미달']]},
+ {id:'soyl',name:'소일',fields:[['goal','개인 목표','달성','미달'],['prize','상금 목표','달성','미달']]},
+ {id:'keimoto',name:'기모토 케이',fields:[['vote','야네 살해 범인 투표 및 밀실 트릭','기모토 3표 이상 단독 최다 득표 + 트릭 해명','그 외'],['goal','개인 목표','달성','미달'],['prize','상금 목표','달성','미달']]},
+ {id:'muyama',name:'무야마 마미',fields:[['vote','아카네 살해 범인 투표 및 방 교체 트릭','무야마 3표 이상 단독 최다 득표 + 트릭 해명','그 외'],['goal','개인 목표','달성','미달'],['prize','상금 목표','달성','미달']]},
+ {id:'hayakawa',name:'하야카와 히데토',fields:[['goal','개인 목표','달성','미달']]},
+ {id:'rene',name:'리쿠다 르네',fields:[['identified','그림자 주최자로 특정한 인원','2명 이하','3명 이상'],['mission','마지막 임무 결과','가상 키패드 인증 성공','가상 키패드 인증 실패']]},
+ {id:'tsuneyuki',name:'츠네유키 다카미',fields:[['goal','개인 목표','달성','미달'],['prize','상금 목표','달성','미달']]}
+];
+let endingQueue=[],endingIndex=0;
+function buildEndingForms(){const root=$('#endingForms');root.innerHTML='';endingDefs.forEach(def=>{const card=document.createElement('div');card.className='ending-form-card';const h=document.createElement('h3');h.textContent=def.name;card.appendChild(h);def.fields.forEach(([key,label,a,b])=>{const wrap=document.createElement('label');wrap.className='ending-field';const title=document.createElement('span');title.textContent=label;const sel=document.createElement('select');sel.dataset.character=def.id;sel.dataset.field=key;sel.innerHTML='<option value="">선택하세요</option><option value="1">'+a+'</option><option value="2">'+b+'</option>';wrap.append(title,sel);card.appendChild(wrap);});root.appendChild(card);});}
+buildEndingForms();
+$('#openIndividualEndings')?.addEventListener('click',()=>show('individualEndings'));
+function valsFor(id){const v={};document.querySelectorAll('select[data-character="'+id+'"]').forEach(s=>v[s.dataset.field]=s.value);return v;}
+function option2(a,b){return (a==='1'?(b==='1'?1:2):(b==='1'?3:4));}
+$('#showIndividualResults')?.addEventListener('click',()=>{
+ const v={};for(const d of endingDefs){v[d.id]=valsFor(d.id);if(Object.values(v[d.id]).some(x=>!x)){alert(d.name+'의 모든 판정 항목을 선택해 주세요.');return;}}
+ const combos=[
+  {name:'사이카 시오리 & 소일',src:'saika',key:option2(v.saika.goal,v.saika.prize)+'-'+option2(v.soyl.goal,v.soyl.prize)},
+  {name:'기모토 케이',src:'keimoto',key:(v.keimoto.vote==='1'?'1':'2')+'-'+option2(v.keimoto.goal,v.keimoto.prize)},
+  {name:'무야마 마미 & 하야카와 히데토',src:'muyama',key:(v.muyama.vote==='1'?'1':'2')+'-'+option2(v.muyama.goal,v.muyama.prize)+'-'+(v.hayakawa.goal==='1'?'1':'2')},
+  {name:'리쿠다 르네 & 츠네유키 다카미',src:'rene',key:(v.rene.identified==='1'?'1':'3')+'-'+(v.rene.mission==='1'?'1':'2')+'-'+''}
+ ];
+ // 르네 PDF는 르네의 4분기 × 츠네유키의 4분기 조합으로 구성
+ const reneOption=v.rene.identified==='1'?(v.rene.mission==='1'?'1':'2'):(v.rene.mission==='1'?'3':'4');combos[3].key=reneOption+'-'+option2(v.tsuneyuki.goal,v.tsuneyuki.prize);
+ endingQueue=[];for(const c of combos){const text=window.TENBINKAN_INDIVIDUAL_ENDINGS?.[c.src]?.[c.key];if(!text){alert(c.name+'의 해당 분기 원문을 찾을 수 없습니다: '+c.key);return;}endingQueue.push({name:c.name,text});}
+ endingIndex=0;renderIndividualEnding();show('individualReader');
+});
+function renderIndividualEnding(){const item=endingQueue[endingIndex];$('#individualTitle').textContent=item.name+' · 개별 엔딩';$('#individualText').textContent=item.text;$('#individualPrev').disabled=endingIndex===0;$('#individualNext').disabled=endingIndex===endingQueue.length-1;}
+$('#individualPrev')?.addEventListener('click',()=>{if(endingIndex>0){endingIndex--;renderIndividualEnding();}});$('#individualNext')?.addEventListener('click',()=>{if(endingIndex<endingQueue.length-1){endingIndex++;renderIndividualEnding();}});$('#backIndividualForm')?.addEventListener('click',()=>show('individualEndings'));
