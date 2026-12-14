@@ -21,14 +21,14 @@ function escapeHTML(value){return value.replace(/[&<>\"]/g,ch=>({'&':'&amp;','<'
 function colorizeInlineNames(text){let out=escapeHTML(text);for(const group of speakerColors){for(const name of group.names){out=out.replaceAll(name,'<span class=\"speaker-name '+group.color+'\">'+escapeHTML(name)+'</span>');}}return out;}
 function colorizeDialogue(text){
   return text.split('\n').map(line=>{
-    const match=line.match(/^\s*([^:“”\n]{1,24}):(?=\s|“|\")/);
+    // 대사 라벨은 줄 첫머리의 "캐릭터 이름:"만 색칠하고 본문은 원래 색을 유지한다.
+    const match=line.match(/^(\s*)([^:：\n]{1,24}?)(\s*[:：])(?=\s|“|「|"|$)/);
     if(!match)return escapeHTML(line);
-    const speaker=match[1].trim();
-    const group=speakerColors.find(item=>item.names.includes(speaker));
+    const speaker=match[2].trim();
+    const normalized=speaker.replace(/\s+/g,'');
+    const group=speakerColors.find(item=>item.names.some(name=>name.replace(/\s+/g,'')===normalized));
     if(!group)return escapeHTML(line);
-    const prefix=line.slice(0,match.index);
-    const rest=line.slice(match.index+match[0].length);
-    return escapeHTML(prefix)+'<span class=\"speaker-name '+group.color+'\">'+escapeHTML(speaker)+'</span>:'+escapeHTML(rest);
+    return escapeHTML(match[1])+'<span class="speaker-name '+group.color+'">'+escapeHTML(speaker)+'</span>'+escapeHTML(match[3])+escapeHTML(line.slice(match[0].length));
   }).join('\n');
 }
 function openScene(scene){currentScene=scene;$('#readerKicker').textContent='SCENE '+scene;$('#readerTitle').textContent='シーン '+scene+' · 장면 '+scene;$('#sceneCombo').textContent='원본 사이트 분기 조합: '+(content.sceneCombos[scene]||'');$('#readerText').innerHTML=colorizeDialogue(content.scenes[scene]||'이 장면의 한국어 원문을 확인할 수 없습니다.');$('#readerPrev').disabled=true;$('#readerPage').textContent='1 / 1';show('reader');}
