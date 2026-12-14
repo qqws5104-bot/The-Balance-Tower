@@ -1,19 +1,56 @@
-const $=s=>document.querySelector(s);let selectedFirst=null,selectedSecond=null,readerDoc=null,readerIndex=0,missionOutcome='';
-const suspects=['사이카 시오리','기모토 케이','소일','쓰네유키 다카미','하야카와 히데토','무야마 마미','리쿠타 르네','위의 ①~⑦ 이외의 인물'];
-const locations=['홀 1층','상사실','천칭의 왼쪽 (타고 내리는 쪽)','천칭의 오른쪽 (마네킹이 있는 쪽)','상판실 아래','다이닝룸','숙박동 1층','숙박동 2층','다락방 (숙박동 3층)'];
-let docs=window.TENBINKAN_DOCS||[],readerEnd=null,readerAfter=null;buildIndividualMenu();buildArchiveMenu();
-function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function setStory(label,title,text,opts,callback){$('#stepLabel').textContent=label;$('#storyTitle').textContent=title;$('#storyText').textContent=text;const c=$('#choices');c.innerHTML='';opts.forEach((o,i)=>{let b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><span>${o}</span>`;b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');callback(i)};c.append(b)});$('#continue').hidden=true;show('story')}
-function firstVote(){setStory('LAST SCENE · 01','첫 번째 범인 지목','텐도 야네 살해 사건의 범인을 선택하세요.',suspects,i=>{selectedFirst=i;if(i===1)secondVote();else failVote('첫 번째 사건의 범인을 특정하지 못했습니다.');})}
-function secondVote(){setStory('LAST SCENE · 02','두 번째 범인 지목','텐도 아카네 살해 사건의 범인을 선택하세요.',suspects,i=>{selectedSecond=i;if(i===5)sceneB();else failVote('두 사건의 범인을 모두 특정하지 못했습니다.');})}
-function failVote(msg){$('#resultTitle').textContent='범인을 잡지 못했다';$('#resultText').textContent=msg+'\n\n수사 결과는 기대한 방향으로 이어지지 않았습니다.';$('#resultNext').textContent='처음으로';$('#resultNext').onclick=()=>show('home');show('result')}
-function sceneB(){openReader('doc1',36,38,'mission')}
-function missionStart(){buildLocations();show('mission')}
-function buildLocations(){const c=$('#locations');c.innerHTML='';locations.forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="num">${i+1}</span><span>${v}</span>`;b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');b.dataset.selected=i+1};c.append(b)})}
-async function checkMission(){const sel=$('#locations .selected');const key=$('#key').value.trim();$('#missionError').textContent='';if(!sel||!/^[0-9]{5}$/.test(key)){$('#missionError').textContent='장소를 선택하고 5자리 숫자를 입력해 주세요.';return}const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)))).map(x=>x.toString(16).padStart(2,'0')).join('');const ok=sel.dataset.selected==='4'&&digest==='11a27a286b9ac923fffb158a5f000cdea38721e809c19e3cb518bfdc9975f661';missionOutcome=sel.dataset.selected!=='4'?'wrong-location':ok?'success':'wrong-key';$('#resultTitle').textContent=ok?'폭탄 해제 성공':'폭탄 해제 실패';$('#resultText').textContent=ok?'폭탄을 해제했습니다. 모두가 저택을 빠져나오고, 사건의 마지막 장면이 이어집니다.':'폭탄을 멈추지 못했습니다. 모두 탈출을 시도하고, 저택에는 마지막 순간이 다가옵니다.';$('#resultNext').textContent='결과 엔딩 읽기 →';$('#resultNext').onclick=()=>openReader('doc2',ok?6:sel.dataset.selected==='4'?9:4,ok?8:sel.dataset.selected==='4'?11:5,'archive');show('result')}
-function buildIndividualMenu(){const c=$('#individualMenu');if(!c)return;docs.filter(d=>d.id!=='doc1'&&d.id!=='doc2').forEach(d=>{const b=document.createElement('button');b.textContent=d.title+' 개인 엔딩 보기 →';b.onclick=()=>openReader(d.id,0);c.append(b)})}
-function buildArchiveMenu(){const c=$('#archiveMenu');if(!c)return;docs.forEach(d=>{const b=document.createElement('button');b.textContent=d.title+' · '+d.pages.length+'페이지 전체 읽기 →';b.onclick=()=>openReader(d.id,0);c.append(b)})}
-function openReader(id,index,end=null,after=null){readerDoc=docs.find(d=>d.id===id);readerIndex=Math.max(0,index);readerEnd=end===null?readerDoc.pages.length-1:end;readerAfter=after;renderReader();show('reader')}
-function renderReader(){if(!readerDoc)return;const p=readerDoc.pages[readerIndex];$('#readerKicker').textContent=readerDoc.title.toUpperCase();$('#readerTitle').textContent=readerDoc.title;$('#readerText').textContent=p.text||'이 페이지에서는 판독 가능한 본문 텍스트를 추출하지 못했습니다. 원본 PDF에서 이미지·장식·빈 페이지 여부를 확인해야 합니다.';$('#readerPage').textContent=`${readerIndex+1} / ${readerDoc.pages.length}`;$('#readerPrev').disabled=readerIndex===0;$('#readerNext').textContent=readerIndex===readerEnd?(readerAfter?'계속하기 →':'목록으로'):'다음 →'}
-$('#readerPrev').onclick=()=>{readerIndex=Math.max(0,readerIndex-1);renderReader()};$('#readerNext').onclick=()=>{if(readerIndex<readerEnd){readerIndex++;renderReader()}else if(readerAfter==='mission'){missionStart()}else if(readerAfter){show(readerAfter)}else show('archive')};
-$('#start').onclick=firstVote;$('#backHome').onclick=()=>show('home');document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));document.querySelectorAll('[data-open="individual"]').forEach(b=>b.onclick=()=>show('individual'));document.querySelectorAll('[data-open="archive"]').forEach(b=>b.onclick=()=>show('archive'));document.querySelectorAll('[data-open="mission"]').forEach(b=>b.onclick=missionStart);$('#missionSubmit').onclick=checkMission;$('#homeLink').onclick=e=>{e.preventDefault();show('home')};
+const $=s=>document.querySelector(s);
+let selectedFirst=null,selectedSecond=null,readerDoc=null,readerIndex=0,readerEnd=null,readerAfter=null;
+const suspects=['사이카 시오리','기모토 케이','소일','쓰네유키 다카미','하야카와 히데토','무야마 마미','리쿠다 르네','위의 ①~⑦ 이외의 인물'];
+const docs=window.TENBINKAN_DOCS||[];
+buildIndividualMenu();buildArchiveMenu();buildMissionBranches();
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function setStory(label,title,text,opts,callback){
+  $('#stepLabel').textContent=label;$('#storyTitle').textContent=title;$('#storyText').textContent=text;
+  const c=$('#choices');c.innerHTML='';
+  opts.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');const t=document.createElement('span');t.textContent=o;b.append(n,t);b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');callback(i);};c.append(b);});
+  $('#continue').hidden=true;show('story');
+}
+function firstVote(){setStory('LAST SCENE · 01','첫 번째 범인 지목','텐도 야네 살해 사건의 범인을 선택하세요.',suspects,i=>{selectedFirst=i;if(i===1)secondVote();else failVote('첫 번째 사건의 범인을 특정하지 못했습니다.');});}
+function secondVote(){setStory('LAST SCENE · 02','두 번째 범인 지목','텐도 아카네 살해 사건의 범인을 선택하세요.',suspects,i=>{selectedSecond=i;if(i===5)sceneB();else failVote('두 사건의 범인을 모두 특정하지 못했습니다.');});}
+function failVote(msg){$('#resultTitle').textContent='범인을 특정하지 못했다';$('#resultText').textContent=msg+'\n\n전체 엔딩 자료에서 다른 분기를 확인할 수 있습니다.';$('#resultNext').textContent='전체 엔딩 자료 보기';$('#resultNext').onclick=()=>show('archive');show('result');}
+function sceneB(){openReader('doc1',36,38,'mission');}
+function missionStart(){show('mission');}
+function buildMissionBranches(){
+  const c=$('#missionBranches');if(!c)return;
+  const branches=[
+    {label:'④번을 제외한 장소를 선택한 경우',desc:'결과 엔딩 PDF 5~6페이지',start:4,end:5},
+    {label:'④번 · 해제 키가 정답인 경우',desc:'결과 엔딩 PDF 7~9페이지',start:6,end:8},
+    {label:'④번 · 해제 키가 오답인 경우',desc:'결과 엔딩 PDF 10~12페이지',start:9,end:11}
+  ];
+  branches.forEach((item,i)=>{const b=document.createElement('button');b.className='branch-choice';const title=document.createElement('strong');title.textContent=item.label;const sub=document.createElement('small');sub.textContent=item.desc;b.append(title,sub);b.onclick=()=>openReader('doc2',item.start,item.end);c.append(b);});
+}
+function buildIndividualMenu(){const c=$('#individualMenu');if(!c)return;docs.filter(d=>!['doc1','doc2'].includes(d.id)).forEach(d=>{const b=document.createElement('button');b.textContent=d.title+' 개인 엔딩 보기 →';b.onclick=()=>openReader(d.id,0);c.append(b);});}
+function buildArchiveMenu(){const c=$('#archiveMenu');if(!c)return;docs.forEach(d=>{const b=document.createElement('button');b.textContent=d.title+' · '+d.pages.length+'페이지 전체 읽기 →';b.onclick=()=>openReader(d.id,0);c.append(b);});}
+function openReader(id,index,end=null,after=null){readerDoc=docs.find(d=>d.id===id);if(!readerDoc)return;readerIndex=Math.max(0,index);readerEnd=end===null?readerDoc.pages.length-1:end;readerAfter=after;renderReader();show('reader');}
+function renderReader(){
+  if(!readerDoc)return;
+  const p=readerDoc.pages[readerIndex],host=$('#readerText');
+  $('#readerKicker').textContent=readerDoc.title.toUpperCase();$('#readerTitle').textContent=readerDoc.title;
+  $('#readerPdfLink').hidden=readerDoc.id!=='doc2';
+  host.replaceChildren();
+  if(p.image){
+    const img=document.createElement('img');img.className='source-page-image';img.src=p.image;img.alt=`${readerDoc.title} 원본 ${p.page}페이지`;img.loading='eager';host.append(img);
+    const details=document.createElement('details');details.className='transcript-details';
+    const summary=document.createElement('summary');summary.textContent='텍스트로 읽기';
+    const transcript=document.createElement('pre');transcript.className='transcript-text';transcript.textContent=p.text||'';
+    details.append(summary,transcript);host.append(details);
+  }else{
+    const text=document.createElement('div');text.className='reader-copy';text.textContent=p.text||'이 페이지에서는 판독 가능한 본문 텍스트를 추출하지 못했습니다.';host.append(text);
+  }
+  $('#readerPage').textContent=`${readerIndex+1} / ${readerDoc.pages.length}`;
+  $('#readerPrev').disabled=readerIndex===0;
+  $('#readerNext').textContent=readerIndex===readerEnd?(readerAfter?'계속하기 →':'목록으로'):'다음 →';
+}
+$('#readerPrev').onclick=()=>{readerIndex=Math.max(0,readerIndex-1);renderReader();};
+$('#readerNext').onclick=()=>{if(readerIndex<readerEnd){readerIndex++;renderReader();}else if(readerAfter==='mission'){missionStart();}else if(readerAfter){show(readerAfter);}else show('archive');};
+$('#start').onclick=firstVote;$('#backHome').onclick=()=>show('home');
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
+document.querySelectorAll('[data-open="individual"]').forEach(b=>b.onclick=()=>show('individual'));
+document.querySelectorAll('[data-open="archive"]').forEach(b=>b.onclick=()=>show('archive'));
+document.querySelectorAll('[data-open="mission"]').forEach(b=>b.onclick=missionStart);
+$('#homeLink').onclick=e=>{e.preventDefault();show('home');};

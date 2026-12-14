@@ -1,12 +1,102 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>천칭관의 살인</title><link rel="stylesheet" href="assets/style.css"></head><body>
-<div class="bg"></div><div class="veil"></div>
-<header class="site-head"><a class="brand" href="#home" id="homeLink">천칭관의 살인</a><span class="subbrand">THE BALANCE TOWER</span></header>
-<main id="app" class="site-shell">
-<section id="home" class="screen active"><div class="hero-copy"><p class="kicker">LAST SCENE & ENDING</p><h1>마지막 장면</h1><p>천칭관에서의 마지막 선택이 시작됩니다.</p><button class="primary" id="start">엔딩 시작하기 <span>→</span></button></div><div class="home-links"><button data-open="archive">PDF 전체 내용</button><button data-open="individual">개별 엔딩 열람</button><button data-open="mission">Last Mission</button></div></section>
-<section id="story" class="screen"><div class="story-card"><p class="kicker" id="stepLabel">LAST SCENE</p><h2 id="storyTitle"></h2><div id="storyText" class="story-text"></div><div id="choices" class="choices"></div><div class="story-actions"><button class="text-button" id="backHome">처음으로</button><button class="primary" id="continue" hidden>계속하기 →</button></div></div></section>
-<section id="archive" class="screen"><div class="story-card"><p class="kicker">FULL TEXT ARCHIVE</p><h2>전체 엔딩 자료</h2><p>PDF의 페이지 순서를 유지해 글로 옮긴 전체 내용입니다. 문서를 선택한 뒤 이전·다음 버튼으로 페이지를 넘겨 읽을 수 있습니다.</p><div class="menu-list" id="archiveMenu"></div><button class="text-button" data-home>처음으로</button></div></section>
-<section id="individual" class="screen"><div class="story-card"><p class="kicker">INDIVIDUAL ENDINGS</p><h2>개별 엔딩</h2><p>확인할 인물을 선택하세요.</p><div class="menu-list" id="individualMenu"></div><button class="text-button" data-home>처음으로</button></div></section>
-<section id="reader" class="screen"><div class="story-card"><p class="kicker" id="readerKicker">ENDING</p><h2 id="readerTitle"></h2><div class="story-text reader-text" id="readerText"></div><div class="reader-nav"><button class="secondary" id="readerPrev">← 이전</button><span id="readerPage"></span><button class="primary" id="readerNext">다음 →</button></div><button class="text-button" data-home>목록으로</button></div></section>
-<section id="mission" class="screen"><div class="story-card"><p class="kicker">LAST MISSION</p><h2>폭탄이 있는 장소는?</h2><p>저택 안에서 폭탄이 숨겨진 장소를 선택하세요.</p><div id="locations" class="choices vertical"></div><label class="input-label" for="key">5자리 해제 키</label><input id="key" maxlength="5" inputmode="numeric" placeholder="숫자 5자리"><p id="missionError" class="error"></p><button class="primary" id="missionSubmit">결과 확인 →</button><button class="text-button" data-home>처음으로</button></div></section>
-<section id="result" class="screen"><div class="story-card"><p class="kicker">RESULT</p><h2 id="resultTitle"></h2><div id="resultText" class="story-text"></div><button class="primary" id="resultNext">엔딩 보기 →</button></div></section>
-</main><footer>천칭관의 살인 <span>LAST SCENE & ENDING</span></footer><script src="assets/text-pages.js"></script><script src="assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <title>천칭관의 살인 | 마지막 장면과 엔딩</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
+  <header class="site-head">
+    <a class="brand" href="#home" id="homeLink">천칭관의 살인</a>
+    <span class="subbrand">THE BALANCE TOWER · LAST SCENE</span>
+  </header>
+  <main id="app" class="site-shell">
+    <section id="home" class="screen active">
+      <div class="hero-copy">
+        <p class="kicker">THE FINAL CHAPTER</p>
+        <h1>마지막 장면</h1>
+        <p>천칭관에서의 사건을 마무리하고, 각 엔딩을 확인하세요.</p>
+        <button class="primary" id="start">엔딩 시작하기 <span>→</span></button>
+      </div>
+      <div class="home-links">
+        <button data-open="archive">전체 엔딩 자료</button>
+        <button data-open="individual">개별 엔딩</button>
+        <button data-open="mission">Last Mission 결과 엔딩</button>
+      </div>
+    </section>
+
+    <section id="story" class="screen">
+      <div class="story-card">
+        <p class="kicker" id="stepLabel">LAST SCENE</p>
+        <h2 id="storyTitle"></h2>
+        <div id="storyText" class="story-text"></div>
+        <div id="choices" class="choices"></div>
+        <div class="story-actions">
+          <button class="text-button" id="backHome">처음으로</button>
+          <button class="primary" id="continue" hidden>계속하기 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive" class="screen">
+      <div class="story-card">
+        <p class="kicker">ENDING ARCHIVE</p>
+        <h2>전체 엔딩 자료</h2>
+        <p class="intro">자료를 선택하면 원문 페이지 순서대로 열람할 수 있습니다. Last Mission 결과 엔딩은 원본 PDF 페이지 이미지도 함께 수록했습니다.</p>
+        <div class="menu-list" id="archiveMenu"></div>
+        <button class="text-button" data-home>처음으로</button>
+      </div>
+    </section>
+
+    <section id="individual" class="screen">
+      <div class="story-card">
+        <p class="kicker">CHARACTER ENDINGS</p>
+        <h2>개별 엔딩</h2>
+        <p class="intro">확인할 인물을 선택하세요.</p>
+        <div class="menu-list" id="individualMenu"></div>
+        <button class="text-button" data-home>처음으로</button>
+      </div>
+    </section>
+
+    <section id="reader" class="screen">
+      <div class="story-card reader-card">
+        <p class="kicker" id="readerKicker">ENDING</p>
+        <h2 id="readerTitle"></h2>
+        <a class="pdf-link" id="readerPdfLink" href="assets/pdfs/Last_Mission_result_ending.pdf" target="_blank" rel="noopener" hidden>Last Mission 결과 엔딩 원본 PDF 열기 ↗</a>
+        <div class="reader-text" id="readerText"></div>
+        <div class="reader-nav">
+          <button class="secondary" id="readerPrev">← 이전</button>
+          <span id="readerPage"></span>
+          <button class="primary" id="readerNext">다음 →</button>
+        </div>
+        <button class="text-button" data-home>목록으로</button>
+      </div>
+    </section>
+
+    <section id="mission" class="screen">
+      <div class="story-card">
+        <p class="kicker">LAST MISSION · ENDING ROUTES</p>
+        <h2>결과 엔딩 선택</h2>
+        <p class="intro">플레이 결과에 해당하는 분기를 선택하면 원본 엔딩을 읽을 수 있습니다.</p>
+        <div class="menu-list branch-menu" id="missionBranches"></div>
+        <button class="text-button" data-home>처음으로</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="story-card">
+        <p class="kicker">RESULT</p>
+        <h2 id="resultTitle"></h2>
+        <div id="resultText" class="story-text"></div>
+        <button class="primary" id="resultNext">엔딩 보기 →</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>천칭관의 살인</span><span>THE BALANCE TOWER · ENDING ARCHIVE</span></footer>
+  <script src="assets/text-pages.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
