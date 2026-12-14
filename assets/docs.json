@@ -1,38 +1,12 @@
 [
   {
-    "id": "doc1",
-    "title": "게임 엔딩",
-    "pageCount": 66,
-    "format": "korean-text"
+    "id": "scenes",
+    "title": "일본 원본 사이트 장면 번역",
+    "sceneCount": 16
   },
   {
-    "id": "doc2",
-    "title": "Last Mission 결과 엔딩",
-    "pageCount": 12,
-    "format": "korean-text"
-  },
-  {
-    "id": "doc3",
-    "title": "기모토 케이",
-    "pageCount": 19,
-    "format": "korean-text"
-  },
-  {
-    "id": "doc4",
-    "title": "리쿠다 르네 & 츠네유키 다카미",
-    "pageCount": 40,
-    "format": "korean-text"
-  },
-  {
-    "id": "doc5",
-    "title": "무야마 마미 & 하야카와 히데토",
-    "pageCount": 52,
-    "format": "korean-text"
-  },
-  {
-    "id": "doc6",
-    "title": "사이카 시오리 & 소일",
-    "pageCount": 50,
-    "format": "korean-text"
+    "id": "results",
+    "title": "제공된 결과 엔딩 PDF 기반 결과 분기",
+    "resultCount": 3
   }
 ]
